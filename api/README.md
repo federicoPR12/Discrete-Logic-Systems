@@ -15,7 +15,7 @@ The site stays on GitHub Pages. Only this API runs on Cloudflare.
 ## Go live
 
 1. **Cloudflare account** with multi-factor authentication on. Add the `discretelogicsystems.com` DNS zone to Cloudflare if you want the API at `api.discretelogicsystems.com` (recommended).
-2. **Google Calendar**: in Google Cloud, create a project, enable the Google Calendar API and create a service account with a JSON key. In Google Calendar, share the calendar you want bookings on with the service account's email, with "Make changes to events" permission.
+2. **Google Calendar** (done 19 Dec 2026 except the key): project "Discrete Logic Bookings", Calendar API on, service account `website-bookings`. Because Workspace blocks outside accounts from editing calendars, the service account uses **domain-wide delegation**: Admin console > Security > Access and data control > API controls > Domain-wide delegation, with the service account's client ID and the scopes `https://www.googleapis.com/auth/calendar.events,https://www.googleapis.com/auth/calendar.freebusy`. Create a JSON key for the service account (IAM & Admin > Service accounts > website-bookings > Keys) and keep it private.
 3. **Twilio**: a number that can send SMS to your phone. US numbers need A2P 10DLC registration before carriers deliver texts reliably.
 4. **Resend**: verify `discretelogicsystems.com` as a sending domain and create an API key.
 5. Set the secrets (run inside `api/`):
@@ -25,7 +25,8 @@ The site stays on GitHub Pages. Only this API runs on Cloudflare.
    npx wrangler login
    npx wrangler secret put GOOGLE_SA_EMAIL      # service account email
    npx wrangler secret put GOOGLE_SA_KEY        # the "private_key" value from the JSON key
-   npx wrangler secret put GOOGLE_CALENDAR_ID   # e.g. federico@discretelogicsystems.com
+   npx wrangler secret put GOOGLE_CALENDAR_ID   # federico@discretelogicsystems.com
+   npx wrangler secret put GOOGLE_IMPERSONATE   # federico@discretelogicsystems.com
    npx wrangler secret put TWILIO_ACCOUNT_SID
    npx wrangler secret put TWILIO_AUTH_TOKEN
    npx wrangler secret put TWILIO_FROM          # your Twilio number, +1...
