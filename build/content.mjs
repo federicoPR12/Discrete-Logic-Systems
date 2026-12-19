@@ -104,7 +104,8 @@ function estimator(L, lang) {
     <p>${L('Clients lost a month', 'Clientes perdidos al mes')}: <strong data-out="lost">${fmt(lost, 1)}</strong></p>
     <p class="big"><span data-out="month">${usd(lost * d.fee)}</span> <small>${L('in fees a month', 'en honorarios al mes')}</small></p>
     <p><span data-out="year">${usd(lost * d.fee * 12)}</span> ${L('a year', 'al año')}</p>
-    <p class="muted">${L(`The monthly retainer is ${money(FACTS.monthlyRetainer, 'en')}. At this fee, it pays for itself if it wins back one client every <strong data-out="breakeven">${fmt(Math.floor(d.fee / FACTS.monthlyRetainer))}</strong> months.`, `La cuota mensual es de ${money(FACTS.monthlyRetainer, 'es')}. Con estos honorarios, se paga sola si recupera un cliente cada <strong data-out="breakeven">${fmt(Math.floor(d.fee / FACTS.monthlyRetainer))}</strong> meses.`)}</p>
+    <p>${L(`The ${money(FACTS.monthlyRetainer, 'en')} monthly retainer is <strong data-out="share">${fmt(FACTS.monthlyRetainer / (lost * d.fee) * 100, 1)}%</strong> of what these missed calls cost.`, `La cuota mensual de ${money(FACTS.monthlyRetainer, 'es')} equivale al <strong data-out="share">${fmt(FACTS.monthlyRetainer / (lost * d.fee) * 100, 1)} %</strong> de lo que cuestan estas llamadas perdidas.`)}</p>
+    <p class="muted">${L(`At this fee, it pays for itself if it wins back one client every <strong data-out="breakeven">${fmt(Math.floor(d.fee / FACTS.monthlyRetainer))}</strong> months.`, `Con estos honorarios, se paga sola si recupera un cliente cada <strong data-out="breakeven">${fmt(Math.floor(d.fee / FACTS.monthlyRetainer))}</strong> meses.`)}</p>
     <p class="muted small">${L('An estimate from your own numbers, not a promise. A text reply wins back some missed callers, not all of them.', 'Es una estimación con sus propios números, no una promesa. Un mensaje de texto recupera a algunas de las personas que llamaron, no a todas.')}</p>
   </div>`;
 }

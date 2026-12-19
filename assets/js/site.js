@@ -87,6 +87,9 @@
       put('month', usd(lost * fee));
       put('year', usd(lost * fee * 12));
       put('breakeven', months >= 2 ? fmt(Math.floor(months)) : fmt(months, 1));
+      var cost = lost * fee;
+      var pct = fmt(retainer / cost * 100, 1);
+      put('share', cost > 0 ? (locale.indexOf('es') === 0 ? pct + ' %' : pct + '%') : '–');
     };
     est.addEventListener('input', update);
     est.addEventListener('submit', function (e) { e.preventDefault(); });
