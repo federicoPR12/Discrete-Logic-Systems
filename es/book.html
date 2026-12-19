@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agendar una llamada | Discrete Logic Systems</title>
+<meta name="description" content="Agende una llamada de 15 minutos con Federico de Discrete Logic Systems. Elija un horario en su propia zona horaria.">
+<link rel="canonical" href="https://discretelogicsystems.com/es/book.html">
+<link rel="alternate" hreflang="en" href="https://discretelogicsystems.com/book.html">
+<link rel="alternate" hreflang="es" href="https://discretelogicsystems.com/es/book.html">
+<link rel="alternate" hreflang="x-default" href="https://discretelogicsystems.com/book.html">
+<meta name="theme-color" content="#10243A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self'; font-src 'self'; img-src 'self' data: https://www.google-analytics.com https://www.googletagmanager.com; connect-src 'self' https://api.discretelogicsystems.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://discretelogicsystems.com/es/book.html">
+<meta property="og:title" content="Agendar una llamada">
+<meta property="og:description" content="Agende una llamada de 15 minutos con Federico de Discrete Logic Systems. Elija un horario en su propia zona horaria.">
+<meta property="og:locale" content="es_US">
+<meta name="twitter:card" content="summary">
+<link rel="preload" href="../assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310243A'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-weight='700' font-size='16' text-anchor='middle' fill='%23FAF8F4'%3EDL%3C/text%3E%3C/svg%3E">
+
+<script src="../assets/js/consent.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8GK0X6ZLC6"></script>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="wordmark" href="index.html">Discrete Logic <span>Systems</span></a>
+    <div class="lang header-lang" role="group" aria-label="Idioma">
+      <a href="../book.html" lang="en" hreflang="en" data-lang-switch >English</a><span class="sep" aria-hidden="true">/</span><a href="book.html" lang="es" hreflang="es" data-lang-switch aria-current="true">Español</a>
+    </div>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menú</button>
+    <nav class="nav" id="site-nav" aria-label="Principal">
+      <ul><li><a href="services.html">Servicios</a></li><li><a href="pricing.html">Precios</a></li><li><a href="faq.html">Preguntas frecuentes</a></li><li><a class="nav-book" href="book.html" aria-current="page">Agendar una llamada</a></li></ul>
+      <div class="lang lang-mobile" role="group" aria-label="Idioma">
+      <a href="../book.html" lang="en" hreflang="en" data-lang-switch >English</a><span class="sep" aria-hidden="true">/</span><a href="book.html" lang="es" hreflang="es" data-lang-switch aria-current="true">Español</a>
+    </div>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero hero-tight">
+  <div class="wrap">
+    <h1 id="book-heading">Agendar una llamada</h1>
+    <p class="lead">Una llamada de 15 minutos con Federico. Elija un horario, deje tres datos y él le llamará.</p>
+  </div>
+</section>
+<section class="follow">
+  <div class="wrap book-layout">
+    <div>
+      <noscript><div class="notice warn"><p>La reserva necesita JavaScript. Escriba a <a href="mailto:federico@discretelogicsystems.com">federico@discretelogicsystems.com</a> con un horario que le convenga.</p></div></noscript>
+      <div id="mode-notice" class="notice" role="status" hidden></div>
+
+      <div class="panel" id="booking-panel">
+        <form id="booking-form" novalidate>
+          <div id="error-summary" class="error-summary" role="alert" tabindex="-1" hidden>
+            <h2>Corrija lo siguiente para continuar:</h2>
+            <ul></ul>
+          </div>
+
+          <fieldset id="time-fieldset">
+            <legend>Elija un horario</legend>
+            <div class="tz-line">
+              <span id="tz-shown"></span>
+              <label for="tz" class="small" class="tz-label">Cambiar zona horaria</label>
+              <select id="tz" name="tz" autocomplete="off"></select>
+            </div>
+            <fieldset>
+              <legend>Día</legend>
+              <div class="chips days" id="days" aria-describedby="slot-error"></div>
+            </fieldset>
+            <fieldset>
+              <legend>Hora</legend>
+              <div class="chips times" id="times" aria-live="polite"></div>
+            </fieldset>
+            <p class="error" id="slot-error"></p>
+          </fieldset>
+
+          <fieldset id="details-fieldset">
+            <legend>Sus datos</legend>
+            <div class="field">
+              <label for="name">Nombre completo</label>
+              <input type="text" id="name" name="name" autocomplete="name" maxlength="100" aria-describedby="name-error" required>
+              <p class="error" id="name-error"></p>
+            </div>
+            <fieldset class="field" aria-describedby="phone-hint phone-error">
+              <legend>Número de teléfono al que Federico debe llamar</legend>
+              <span class="hint" id="phone-hint">Elija su código de país y luego el resto del número. Se aceptan números internacionales.</span>
+              <div class="phone-row">
+                <div><label for="cc">Código de país</label><select id="cc" name="cc" autocomplete="tel-country-code"></select></div>
+                <div><label for="phone">Número</label><input type="tel" id="phone" name="phone" autocomplete="tel-national" inputmode="tel" maxlength="24" required></div>
+              </div>
+              <p class="error" id="phone-error"></p>
+            </fieldset>
+            <div class="field">
+              <label for="companyType">¿Qué opción le describe mejor?</label>
+              <select id="companyType" name="companyType" aria-describedby="companyType-error" required>
+                <option value="">Elija una opción</option>
+                <option value="law_firm">Bufete de abogados</option><option value="professional_services">Otra firma de servicios profesionales</option><option value="business">Otro tipo de empresa</option><option value="individual">Particular / No represento a una empresa</option><option value="other">Otro</option>
+              </select>
+              <p class="error" id="companyType-error"></p>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          </fieldset>
+
+          <p class="privacy-note">Federico llamará a este número solo por esta cita. No se agregará a ninguna lista de marketing. <a href="privacy.html#booking">Aviso de privacidad</a></p>
+          <p class="error" id="form-error" role="alert"></p>
+          <button type="submit" class="btn btn-primary" id="submit-btn">Agendar una llamada</button>
+        </form>
+      </div>
+
+      <div class="panel confirm" id="confirm-panel" tabindex="-1" hidden>
+        <h2 id="confirm-title"></h2>
+        <p id="confirm-lead"></p>
+        <dl id="confirm-details"></dl>
+        <div id="confirm-manage"></div>
+      </div>
+
+      <div class="panel confirm" id="manage-panel" tabindex="-1" hidden>
+        <h2>Su llamada agendada</h2>
+        <p class="error" id="manage-error" role="alert"></p>
+        <dl id="manage-details"></dl>
+        <div id="manage-actions" class="actions mt-0"></div>
+        <p id="manage-status" role="status"></p>
+      </div>
+    </div>
+
+    <aside class="side">
+      <h2>Qué esperar</h2>
+      <ol>
+        <li>Usted elige un horario en su propia zona horaria.</li>
+        <li>Federico llama a esa hora al número que usted indique.</li>
+        <li>En 15 minutos sabrá si el servicio le conviene y cuánto cuesta.</li>
+      </ol>
+      <p class="small muted">¿Prefiere el correo? Escriba a <a href="mailto:federico@discretelogicsystems.com">federico@discretelogicsystems.com</a>.</p>
+      <p class="small muted"><a href="pricing.html">Ver precios</a></p>
+    </aside>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="footer-links">
+      <li><a href="privacy.html">Aviso de privacidad</a></li>
+      <li><a href="terms.html">Condiciones de uso</a></li>
+      <li><a href="terms.html#sms">Condiciones de SMS</a></li>
+      <li><a href="accessibility.html">Accesibilidad</a></li>
+      <li><button type="button" id="cookie-settings-btn">Configuración de cookies</button></li>
+    </ul>
+    <p>Discrete Logic Systems LLC es una empresa de tecnología, no un bufete de abogados. No ofrecemos asesoría legal y nada en este sitio crea una relación abogado-cliente. Cada bufete cliente es responsable de cumplir sus propias normas sobre publicidad y comunicaciones de abogados.</p>
+    <p>© 2026 Discrete Logic Systems LLC. Pembroke Pines, Florida. <a href="mailto:federico@discretelogicsystems.com">federico@discretelogicsystems.com</a></p>
+  </div>
+</footer>
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Consentimiento de cookies">
+  <p>Usamos cookies de analítica opcionales (Google Analytics) para entender cómo se usa este sitio. Permanecen desactivadas a menos que las acepte. Consulte nuestro <a href="privacy.html#cookies">aviso de privacidad</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" class="btn-decline" id="cookie-decline">Rechazar</button>
+    <button type="button" class="btn-accept" id="cookie-accept">Aceptar</button>
+  </div>
+</div>
+<script src="../assets/js/site.js"></script>
+<script type="application/json" id="book-strings">{"lang":"es","loading":"Cargando horarios disponibles…","noTimes":"No hay horarios disponibles este día. Elija otro día.","noSlots":"No hay horarios disponibles en este momento. Escriba a federico@discretelogicsystems.com y Federico buscará un horario con usted.","pickDayFirst":"Elija un día para ver los horarios.","tzShown":"Los horarios se muestran en","submitBook":"Agendar una llamada","submitRequest":"Solicitar una llamada","submitPreview":"Agendar una llamada (vista previa)","sending":"Enviando…","previewNotice":"\u003cp>\u003cstrong>Vista previa.\u003c/strong> La reserva aún no está conectada, así que nada de lo que escriba aquí se envía. Los horarios que ve son de ejemplo.\u003c/p>","requestNotice":"\u003cp>\u003cstrong>Su horario quedará como solicitud.\u003c/strong> El calendario en línea no está disponible en este momento. Federico recibirá su solicitud y le confirmará el horario.\u003c/p>","unavailableNotice":"\u003cp>\u003cstrong>La reserva en línea no está disponible en este momento.\u003c/strong> Escriba a \u003ca href=\"mailto:federico@discretelogicsystems.com\">federico@discretelogicsystems.com\u003c/a> con un horario que le convenga o vuelva a intentarlo más tarde.\u003c/p>","errorSummary":"Corrija lo siguiente para continuar:","errors":{"slot":"Elija un día y una hora para la llamada.","name_required":"Escriba su nombre.","name_too_long":"Su nombre debe tener 100 caracteres o menos.","name_invalid":"Escriba su nombre con letras. Puede usar acentos, guiones y apóstrofos.","phone_required":"Escriba el número de teléfono al que Federico debe llamar.","phone_country_code":"Elija su código de país y luego escriba el resto del número.","phone_invalid":"Este número de teléfono no es válido para el código de país elegido. Revise el código de país y los dígitos.","companyType_required":"Elija la opción que mejor le describa.","slot_unavailable":"Alguien acaba de reservar ese horario. Elija otro.","rate_limited":"Demasiados intentos desde esta conexión. Espere una hora o escriba a federico@discretelogicsystems.com.","delivery_failed":"No se pudo entregar su solicitud. No se reservó nada. Escriba a federico@discretelogicsystems.com.","calendar_unavailable":"El calendario no está disponible en este momento. No se cambió nada. Inténtelo más tarde o escriba a federico@discretelogicsystems.com.","not_configured":"La reserva está en vista previa. No se envió nada.","network":"No se pudo conectar con el servicio de reservas. No se reservó nada. Revise su conexión e inténtelo de nuevo, o escriba a federico@discretelogicsystems.com.","generic":"Algo salió mal y no se reservó nada. Inténtelo de nuevo o escriba a federico@discretelogicsystems.com.","not_found":"Este enlace ya no es válido. Es posible que la llamada ya se haya cancelado.","past":"Esta llamada ya ocurrió, así que no se puede cambiar."},"confirmedTitle":"Su llamada quedó agendada","pendingTitle":"Su solicitud fue enviada","previewTitle":"Vista previa: no se envió nada","confirmedLead":"Federico llamará a esa hora al número que indicó.","pendingLead":"Este horario aún no está confirmado. Federico le contactará al número que indicó para confirmarlo o proponerle otro horario.","previewLead":"Esto es lo que verá cada visitante después de agendar, cuando la reserva esté conectada.","dtDate":"Fecha","dtTime":"Hora","dtZone":"Zona horaria","dtLength":"Duración","minutes":"minutos","manageHelp":"Para cambiar o cancelar la cita, use este enlace privado. Guárdelo o márquelo ahora, porque es la única copia:","manageEmail":"También puede escribir a federico@discretelogicsystems.com.","copyLink":"Copiar enlace","copied":"Enlace copiado","manageTitle":"Su llamada agendada","manageReschedule":"Elegir otro horario","manageCancel":"Cancelar esta llamada","manageConfirmCancel":"Sí, cancelar la llamada","manageKeep":"Mantener la llamada","cancelQuestion":"¿Cancelar esta llamada? No se puede deshacer.","cancelled":"Su llamada quedó cancelada. Ya se le avisó a Federico.","rescheduled":"Su llamada se cambió de horario. Ya se le avisó a Federico.","saveNewTime":"Cambiar mi llamada a este horario","pendingStatus":"Pendiente de confirmación","bookAnother":"Agendar una llamada nueva"}</script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/vendor/libphonenumber-min.js" defer></script>
+<script src="../assets/js/book.js" defer></script>
+</body>
+</html>
