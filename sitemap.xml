@@ -1,7 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://discretelogicsystems.com/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://discretelogicsystems.com/privacy.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://discretelogicsystems.com/terms.html</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://discretelogicsystems.com/accessibility.html</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://discretelogicsystems.com/</loc></url>
+  <url><loc>https://discretelogicsystems.com/es/</loc></url>
+  <url><loc>https://discretelogicsystems.com/services.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/es/services.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/pricing.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/es/pricing.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/faq.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/es/faq.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/book.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/es/book.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/privacy.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/es/privacy.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/terms.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/es/terms.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/accessibility.html</loc></url>
+  <url><loc>https://discretelogicsystems.com/es/accessibility.html</loc></url>
 </urlset>
