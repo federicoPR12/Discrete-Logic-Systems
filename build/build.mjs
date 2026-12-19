@@ -12,7 +12,7 @@ import { privacy, terms, accessibility } from './legal.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.OUT ? path.resolve(process.env.OUT) : ROOT;
-const API_ORIGIN = process.env.API_ORIGIN || 'https://api.discretelogicsystems.com';
+const API_ORIGIN = process.env.API_ORIGIN || 'https://dls-booking-api.federico-c68.workers.dev';
 const PREVIEW = process.env.PREVIEW === '1';
 const SITE = 'https://discretelogicsystems.com';
 
