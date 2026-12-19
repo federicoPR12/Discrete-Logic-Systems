@@ -82,7 +82,7 @@ function layout(key, lang, page) {
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(fullTitle)}</title>
-<meta name="description" content="${esc(desc)}">
+${PREVIEW && key === 'index' && lang === 'en' ? '<meta name="claude:search" content="Preview of a bilingual English and Spanish business website for a missed-call intake automation service for law firms. Visitors read about the service, compare a one-time fee and a monthly retainer, and book a phone call in their own time zone. Navy and off-white editorial design with serif headlines.">\n' : ''}<meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${canonical}">
 <link rel="alternate" hreflang="en" href="${altEn}">
 <link rel="alternate" hreflang="es" href="${altEs}">
