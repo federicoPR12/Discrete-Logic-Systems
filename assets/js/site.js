@@ -60,6 +60,39 @@
     });
   }
 
+  /* Missed-revenue estimator (pricing page). Works from the visitor's own numbers;
+     nothing is stored or sent. */
+  var est = document.getElementById('estimator');
+  if (est) {
+    var locale = est.getAttribute('data-locale') || 'en-US';
+    var currency = est.getAttribute('data-currency') || '$';
+    var retainer = Number(est.getAttribute('data-retainer')) || 1;
+    var fmt = function (n, digits) { return n.toLocaleString(locale, { maximumFractionDigits: digits || 0 }); };
+    var usd = function (n) { return currency + fmt(Math.round(n)); };
+    var num = function (name, max) {
+      var v = Number(est.elements[name].value);
+      return isFinite(v) ? Math.min(Math.max(v, 0), max) : 0;
+    };
+    var put = function (key, text) {
+      var el = document.querySelector('[data-out="' + key + '"]');
+      if (el) el.textContent = text;
+    };
+    var update = function () {
+      var missed = num('calls', 10000) * num('missed', 100) / 100;
+      var lost = missed * num('hire', 100) / 100;
+      var fee = num('fee', 10000000);
+      var months = fee / retainer;
+      put('missed', fmt(missed, 1));
+      put('lost', fmt(lost, 1));
+      put('month', usd(lost * fee));
+      put('year', usd(lost * fee * 12));
+      put('breakeven', months >= 2 ? fmt(Math.floor(months)) : fmt(months, 1));
+    };
+    est.addEventListener('input', update);
+    est.addEventListener('submit', function (e) { e.preventDefault(); });
+    update();
+  }
+
   /* Clickjacking guard: refuse to run inside another site's frame */
   if (window.top !== window.self && !html.hasAttribute('data-preview')) {
     document.body.innerHTML = '';

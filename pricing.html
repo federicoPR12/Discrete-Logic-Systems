@@ -72,6 +72,53 @@
     <div class="actions"><a class="btn btn-primary" href="book.html">Book a call</a><a class="text-link" href="faq.html#included">What the price covers</a></div>
   </div>
 </section>
+<section id="estimate">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2>What missed calls may be costing you</h2>
+      <p class="lead">Enter your own numbers. The ones shown are examples only.</p>
+    </div>
+    <div class="estimate-layout">
+      <form class="estimator" id="estimator" data-retainer="175" data-locale="en-US" data-currency="$" novalidate>
+    <div class="field">
+      <label for="est-calls">New-client calls a month</label><span class="hint" id="est-calls-hint">Calls from people who are not yet clients.</span>
+      <input type="number" id="est-calls" name="calls" value="30" min="0" max="10000" step="1" inputmode="numeric" aria-describedby="est-calls-hint">
+    </div>
+    <div class="field">
+      <label for="est-missed">Share of those calls not answered (%)</label><span class="hint" id="est-missed-hint">In Clio’s 2024 study, 60% of law firms did not answer.</span>
+      <input type="number" id="est-missed" name="missed" value="50" min="0" max="100" step="1" inputmode="numeric" aria-describedby="est-missed-hint">
+    </div>
+    <div class="field">
+      <label for="est-hire">Missed callers who would have hired you (%)</label><span class="hint" id="est-hire-hint">Your own estimate.</span>
+      <input type="number" id="est-hire" name="hire" value="15" min="0" max="100" step="1" inputmode="numeric" aria-describedby="est-hire-hint">
+    </div>
+    <div class="field">
+      <label for="est-fee">Average fee per new client (US$)</label><span class="hint" id="est-fee-hint">What a typical new matter brings in.</span>
+      <input type="number" id="est-fee" name="fee" value="2500" min="0" max="10000000" step="1" inputmode="numeric" aria-describedby="est-fee-hint">
+    </div>
+  </form>
+  <div class="estimate-result" aria-live="polite">
+    <p>Missed new-client calls a month: <strong data-out="missed">15</strong></p>
+    <p>Clients lost a month: <strong data-out="lost">2.3</strong></p>
+    <p class="big"><span data-out="month">$5,625</span> <small>in fees a month</small></p>
+    <p><span data-out="year">$67,500</span> a year</p>
+    <p class="muted">The monthly retainer is $175. At this fee, it pays for itself if it wins back one client every <strong data-out="breakeven">14</strong> months.</p>
+    <p class="muted small">An estimate from your own numbers, not a promise. A text reply wins back some missed callers, not all of them.</p>
+  </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>Why firms miss these calls</h2>
+    <ul class="stats">
+  <li><strong class="stat">40%</strong><p>of law firms answered the phone when a potential client called. In 2019 it was 56%.</p><cite><a href="https://www.clio.com/blog/highlights-from-2024-legal-trends-report/" rel="noopener">Clio, Legal Trends Report 2024</a>. Secret-shopper calls to 500 law firms, June–July 2024.</cite></li>
+  <li><strong class="stat">48%</strong><p>of law firms could not be reached by phone at all, even counting the ones that called back.</p><cite><a href="https://www.clio.com/blog/highlights-from-2024-legal-trends-report/" rel="noopener">Clio, Legal Trends Report 2024</a>. Secret-shopper calls to 500 law firms, June–July 2024.</cite></li>
+  <li><strong class="stat">78%</strong><p>of consumers say they have given up on a business after a call went unanswered. 21% immediately call another business.</p><cite><a href="https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever" rel="noopener">CallRail</a>. Survey of 1,000 US consumers, published 2025.</cite></li>
+</ul>
+<p class="muted small">Clio sells law practice software and CallRail sells call tracking software. Figures are quoted as published.</p>
+  </div>
+</section>
 </main>
 <footer class="site-footer">
   <div class="wrap">

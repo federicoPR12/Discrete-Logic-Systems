@@ -61,6 +61,54 @@ function firstCall(L) {
 </ol>`;
 }
 
+// Published figures about missed calls. Each one is quoted from its source;
+// check the source before changing a number.
+const SOURCES = {
+  clio: 'https://www.clio.com/blog/highlights-from-2024-legal-trends-report/',
+  callrail: 'https://www.callrail.com/blog/missed-calls-cost-businesses-more-than-ever',
+};
+
+function missedCallStats(L) {
+  const clio = `<cite><a href="${SOURCES.clio}" rel="noopener">${L('Clio, Legal Trends Report 2024', 'Clio, Legal Trends Report 2024')}</a>. ${L('Secret-shopper calls to 500 law firms, June–July 2024.', 'Llamadas de cliente incógnito a 500 bufetes, junio y julio de 2024.')}</cite>`;
+  return `<ul class="stats">
+  <li><strong class="stat">40%</strong><p>${L('of law firms answered the phone when a potential client called. In 2019 it was 56%.', 'de los bufetes contestaron el teléfono cuando llamó un posible cliente. En 2019 fue el 56 %.')}</p>${clio}</li>
+  <li><strong class="stat">48%</strong><p>${L('of law firms could not be reached by phone at all, even counting the ones that called back.', 'de los bufetes no pudieron ser contactados por teléfono, incluso contando los que devolvieron la llamada.')}</p>${clio}</li>
+  <li><strong class="stat">78%</strong><p>${L('of consumers say they have given up on a business after a call went unanswered. 21% immediately call another business.', 'de los consumidores dicen que han dejado de lado un negocio después de una llamada sin respuesta. El 21 % llama de inmediato a otro negocio.')}</p><cite><a href="${SOURCES.callrail}" rel="noopener">CallRail</a>. ${L('Survey of 1,000 US consumers, published 2025.', 'Encuesta a 1000 consumidores de EE. UU., publicada en 2025.')}</cite></li>
+</ul>
+<p class="muted small">${L('Clio sells law practice software and CallRail sells call tracking software. Figures are quoted as published.', 'Clio vende software para la gestión de bufetes y CallRail vende software de seguimiento de llamadas. Las cifras se citan tal como se publicaron.')}</p>`;
+}
+
+// Missed-revenue estimator. The defaults are examples, not data; site.js recalculates
+// as the visitor types, and the numbers below are what shows without JavaScript.
+const ESTIMATE_DEFAULTS = { calls: 30, missed: 50, hire: 15, fee: 2500 };
+
+function estimator(L, lang) {
+  const d = ESTIMATE_DEFAULTS;
+  const locale = lang === 'es' ? 'es-US' : 'en-US';
+  const missed = d.calls * d.missed / 100;
+  const lost = missed * d.hire / 100;
+  const fmt = (n, digits = 0) => n.toLocaleString(locale, { maximumFractionDigits: digits });
+  const usd = (n) => (lang === 'es' ? 'US$' : '$') + fmt(Math.round(n));
+  const field = (id, label, hint, value, max) => `<div class="field">
+      <label for="est-${id}">${label}</label><span class="hint" id="est-${id}-hint">${hint}</span>
+      <input type="number" id="est-${id}" name="${id}" value="${value}" min="0" max="${max}" step="1" inputmode="numeric" aria-describedby="est-${id}-hint">
+    </div>`;
+  return `<form class="estimator" id="estimator" data-retainer="${FACTS.monthlyRetainer}" data-locale="${locale}" data-currency="${lang === 'es' ? 'US$' : '$'}" novalidate>
+    ${field('calls', L('New-client calls a month', 'Llamadas de clientes nuevos al mes'), L('Calls from people who are not yet clients.', 'Llamadas de personas que aún no son clientes.'), d.calls, 10000)}
+    ${field('missed', L('Share of those calls not answered (%)', 'Porcentaje de esas llamadas sin contestar (%)'), L('In Clio’s 2024 study, 60% of law firms did not answer.', 'En el estudio de Clio de 2024, el 60 % de los bufetes no contestó.'), d.missed, 100)}
+    ${field('hire', L('Missed callers who would have hired you (%)', 'Personas que habrían contratado su bufete (%)'), L('Your own estimate.', 'Su propia estimación.'), d.hire, 100)}
+    ${field('fee', L('Average fee per new client (US$)', 'Honorarios promedio por cliente nuevo (US$)'), L('What a typical new matter brings in.', 'Lo que deja un caso nuevo típico.'), d.fee, 10000000)}
+  </form>
+  <div class="estimate-result" aria-live="polite">
+    <p>${L('Missed new-client calls a month', 'Llamadas de clientes nuevos perdidas al mes')}: <strong data-out="missed">${fmt(missed, 1)}</strong></p>
+    <p>${L('Clients lost a month', 'Clientes perdidos al mes')}: <strong data-out="lost">${fmt(lost, 1)}</strong></p>
+    <p class="big"><span data-out="month">${usd(lost * d.fee)}</span> <small>${L('in fees a month', 'en honorarios al mes')}</small></p>
+    <p><span data-out="year">${usd(lost * d.fee * 12)}</span> ${L('a year', 'al año')}</p>
+    <p class="muted">${L(`The monthly retainer is ${money(FACTS.monthlyRetainer, 'en')}. At this fee, it pays for itself if it wins back one client every <strong data-out="breakeven">${fmt(Math.floor(d.fee / FACTS.monthlyRetainer))}</strong> months.`, `La cuota mensual es de ${money(FACTS.monthlyRetainer, 'es')}. Con estos honorarios, se paga sola si recupera un cliente cada <strong data-out="breakeven">${fmt(Math.floor(d.fee / FACTS.monthlyRetainer))}</strong> meses.`)}</p>
+    <p class="muted small">${L('An estimate from your own numbers, not a promise. A text reply wins back some missed callers, not all of them.', 'Es una estimación con sus propios números, no una promesa. Un mensaje de texto recupera a algunas de las personas que llamaron, no a todas.')}</p>
+  </div>`;
+}
+
 function ledger(L, lang, { headingLevel = 'h2' } = {}) {
   const H = headingLevel;
   return `<div class="ledger">
@@ -103,8 +151,19 @@ export const pages = {
 <section>
   <div class="wrap">
     <div class="section-intro">
+      <h2>${L('What a missed call costs', 'Lo que cuesta una llamada perdida')}</h2>
+      <p class="lead">${L('Most law firms miss more new-client calls than they think, and most of those callers do not wait.', 'La mayoría de los bufetes pierden más llamadas de clientes nuevos de lo que creen, y la mayoría de esas personas no espera.')}</p>
+    </div>
+    ${missedCallStats(L)}
+    <p class="mt-2"><a href="pricing.html#estimate">${L('Estimate what missed calls cost your firm', 'Calcule lo que le cuestan a su bufete las llamadas perdidas')}</a></p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-intro">
       <h2>${L('What the service does', 'Qué hace el servicio')}</h2>
-      <p class="lead">${L('Most callers who reach voicemail hang up and call the next firm. This system answers them by text while they are still looking.', 'La mayoría de las personas que llegan al buzón de voz cuelgan y llaman a otro bufete. Este sistema les responde por mensaje de texto mientras todavía están buscando.')}</p>
+      <p class="lead">${L('Many callers who reach voicemail hang up and call the next firm. This system answers them by text while they are still looking.', 'Muchas de las personas que llegan al buzón de voz cuelgan y llaman a otro bufete. Este sistema les responde por mensaje de texto mientras todavía están buscando.')}</p>
     </div>
     ${steps(L)}
     <p class="mt-2"><a href="services.html">${L('Read the full service description', 'Leer la descripción completa del servicio')}</a></p>
@@ -210,6 +269,23 @@ export const pages = {
     <h2 class="mt-3">${L('Included in the package', 'Incluido en el paquete')}</h2>
     ${includesList(L, lang)}
     <div class="actions"><a class="btn btn-primary" href="book.html">${L('Book a call', 'Agendar una llamada')}</a><a class="text-link" href="faq.html#included">${L('What the price covers', 'Qué cubre el precio')}</a></div>
+  </div>
+</section>
+<section id="estimate">
+  <div class="wrap">
+    <div class="section-intro">
+      <h2>${L('What missed calls may be costing you', 'Lo que podrían estar costándole las llamadas perdidas')}</h2>
+      <p class="lead">${L('Enter your own numbers. The ones shown are examples only.', 'Escriba sus propios números. Los que aparecen son solo ejemplos.')}</p>
+    </div>
+    <div class="estimate-layout">
+      ${estimator(L, lang)}
+    </div>
+  </div>
+</section>
+<section>
+  <div class="wrap">
+    <h2>${L('Why firms miss these calls', 'Por qué los bufetes pierden estas llamadas')}</h2>
+    ${missedCallStats(L)}
   </div>
 </section>`,
   },

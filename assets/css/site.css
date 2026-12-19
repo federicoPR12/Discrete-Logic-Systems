@@ -144,6 +144,21 @@ section + section { border-top: 1px solid var(--rule); }
 .tag.recurring { background: var(--navy); color: var(--paper); }
 .ledger-note { font-size: .9375rem; color: var(--slate); margin-top: 1rem; }
 
+/* Missed-call figures and the missed-revenue estimator */
+.stats { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; gap: 2rem; }
+.stats li { border-top: 2px solid var(--navy); padding-top: 1rem; }
+.stat { display: block; font: 600 3.25rem/1 var(--serif); font-variant-numeric: lining-nums; }
+.stats p { margin: .6rem 0 .5rem; }
+.stats cite { display: block; font-style: normal; font-size: .875rem; color: var(--slate); }
+@media (min-width: 52rem) { .stats { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+.estimate-layout { display: grid; gap: 1.5rem; }
+@media (min-width: 60rem) { .estimate-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; } }
+.estimate-result { border-top: 2px solid var(--navy); padding-top: 1rem; }
+.estimate-result p { margin: 0 0 .6rem; }
+.estimate-result strong, .estimate-result .big { font-variant-numeric: tabular-nums; }
+.estimate-result .big { font: 600 2.75rem/1.1 var(--serif); margin: 1rem 0 .25rem; }
+.estimate-result .big small { font: 400 1rem var(--sans); color: var(--slate); }
+
 .service { padding: 2rem 0; border-top: 1px solid var(--rule); }
 .service:first-of-type { border-top: 2px solid var(--navy); }
 .service dl { margin: 1rem 0 0; display: grid; gap: .9rem; max-width: 44rem; }
@@ -177,7 +192,7 @@ fieldset fieldset legend { font: 500 1rem/1.4 var(--sans); margin-bottom: .5rem;
 label { display: block; font-weight: 500; margin-bottom: .35rem; }
 .hint { display: block; font-size: .9375rem; color: var(--slate); margin: -.15rem 0 .45rem; }
 .field { margin-bottom: 1.25rem; }
-input[type="text"], input[type="tel"], select {
+input[type="text"], input[type="tel"], input[type="number"], select {
   width: 100%; min-height: 48px; font: 400 1.0625rem var(--sans); color: var(--navy);
   background: var(--white); border: 1.5px solid #8C99A6; border-radius: 6px; padding: .6rem .75rem;
 }
