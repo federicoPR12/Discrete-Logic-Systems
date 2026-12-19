@@ -1,5 +1,5 @@
-// Google Calendar via a service account (the calendar is shared with the
-// service account's email with "Make changes to events" permission).
+// Google Calendar via a service account: either domain-wide delegation
+// (set GOOGLE_IMPERSONATE) or a calendar shared with the service account.
 
 let cachedToken = null; // { token, exp }
 
@@ -25,9 +25,12 @@ async function accessToken(env) {
   if (cachedToken && cachedToken.exp - 60 > now) return cachedToken.token;
   const tokenUrl = env.GOOGLE_TOKEN_URL || 'https://oauth2.googleapis.com/token';
   const header = b64url(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+  // With Google Workspace domain-wide delegation, the service account acts as
+  // GOOGLE_IMPERSONATE (the calendar owner), limited to the calendar scopes below.
   const claims = b64url(JSON.stringify({
     iss: env.GOOGLE_SA_EMAIL,
-    scope: 'https://www.googleapis.com/auth/calendar',
+    ...(env.GOOGLE_IMPERSONATE ? { sub: env.GOOGLE_IMPERSONATE } : {}),
+    scope: env.GOOGLE_SCOPES || 'https://www.googleapis.com/auth/calendar.events https://www.googleapis.com/auth/calendar.freebusy',
     aud: 'https://oauth2.googleapis.com/token',
     iat: now, exp: now + 3600,
   }));
