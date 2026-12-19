@@ -1,4 +1,6 @@
-/* Runs before Google Analytics loads. Analytics stays off until the visitor accepts. */
+/* Runs before Google Analytics loads. Analytics stays off until the visitor accepts.
+   Advertising signals are always denied. Only the page path is reported, never the
+   query string or #fragment (the booking page keeps its reschedule link there). */
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
 var dlsConsent = null;
@@ -11,4 +13,9 @@ gtag('consent', 'default', {
   'analytics_storage': dlsConsent === 'accepted' ? 'granted' : 'denied'
 });
 gtag('js', new Date());
-gtag('config', 'G-8GK0X6ZLC6');
+gtag('config', 'G-8GK0X6ZLC6', {
+  page_location: location.origin + location.pathname,
+  page_referrer: '',
+  allow_google_signals: false,
+  allow_ad_personalization_signals: false
+});

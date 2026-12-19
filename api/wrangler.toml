@@ -1,0 +1,40 @@
+# Booking API for discretelogicsystems.com (Cloudflare Workers).
+# Deploy: npx wrangler deploy   (see api/README.md for the secrets to set first)
+name = "dls-booking-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Keep request bodies and visitor details out of Cloudflare's request logs.
+[observability]
+enabled = false
+
+[[durable_objects.bindings]]
+name = "SCHEDULER"
+class_name = "Scheduler"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Scheduler"]
+
+[vars]
+ALLOWED_ORIGINS = "https://discretelogicsystems.com,https://www.discretelogicsystems.com"
+SITE_URL = "https://discretelogicsystems.com"
+BUSINESS_TZ = "America/New_York"
+# Owner decision: the hours visitors can book. Days: 1 = Monday ... 7 = Sunday.
+BUSINESS_DAYS = "1,2,3,4,5"
+OPEN_TIME = "09:00"
+CLOSE_TIME = "17:00"
+SLOT_MINUTES = "30"
+CALL_MINUTES = "15"
+MIN_NOTICE_HOURS = "12"
+HORIZON_DAYS = "21"
+# Owner decision: how long booking records are kept after the call.
+RETENTION_DAYS = "90"
+OWNER_EMAIL = "federico@discretelogicsystems.com"
+
+# Secrets (set with `npx wrangler secret put NAME`, never committed):
+#   GOOGLE_SA_EMAIL, GOOGLE_SA_KEY, GOOGLE_CALENDAR_ID
+#   TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, TWILIO_FROM, OWNER_SMS_TO
+#   RESEND_API_KEY, MAIL_FROM
+#   IP_SALT
