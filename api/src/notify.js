@@ -59,7 +59,13 @@ async function sendEmail(env, subject, text) {
     body: JSON.stringify({ from: env.MAIL_FROM, to: [env.OWNER_EMAIL], subject, text }),
     signal: AbortSignal.timeout(8000),
   });
-  if (!res.ok) throw new Error(`resend_${res.status}`);
+  if (!res.ok) {
+    // Resend's error name and message describe the request (sender, domain, key),
+    // never the booking, so they are safe to log and say what to fix.
+    let detail = '';
+    try { const e = await res.json(); detail = ` ${e.name || ''}: ${String(e.message || '').slice(0, 160)}`; } catch {}
+    throw new Error(`resend_${res.status}${detail}`);
+  }
 }
 
 // Sends both alerts. Resolves to { sms, email } with true/false for each channel.
