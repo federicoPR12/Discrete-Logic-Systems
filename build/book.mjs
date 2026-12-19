@@ -5,7 +5,7 @@ export const BOOK_STRINGS = {
   en: {
     loading: 'Loading available times…',
     noTimes: 'No times are open on this day. Pick another day.',
-    noSlots: `No times are open right now. Email ${FACTS.email} and Federico will find a time with you.`,
+    noSlots: `No times are open right now. Email ${FACTS.email} and we will find a time with you.`,
     pickDayFirst: 'Pick a day to see times.',
     tzShown: 'Times are shown in',
     submitBook: 'Book a call',
@@ -13,7 +13,7 @@ export const BOOK_STRINGS = {
     submitPreview: 'Book a call (preview)',
     sending: 'Sending…',
     previewNotice: '<p><strong>Preview mode.</strong> Booking is not connected yet, so nothing you enter here is sent. The times shown are examples.</p>',
-    requestNotice: '<p><strong>Your time will be a request.</strong> The live calendar is unavailable right now. Federico will receive your request and confirm the time with you.</p>',
+    requestNotice: '<p><strong>Your time will be a request.</strong> The live calendar is unavailable right now. We will receive your request and confirm the time with you.</p>',
     unavailableNotice: `<p><strong>Online booking is unavailable right now.</strong> Please email <a href="mailto:${FACTS.email}">${FACTS.email}</a> with a time that suits you, or try again later.</p>`,
     errorSummary: 'Fix the following to continue:',
     errors: {
@@ -21,7 +21,7 @@ export const BOOK_STRINGS = {
       name_required: 'Enter your name.',
       name_too_long: 'Your name must be 100 characters or fewer.',
       name_invalid: 'Enter your name using letters. Accents, hyphens and apostrophes are fine.',
-      phone_required: 'Enter the phone number Federico should call.',
+      phone_required: 'Enter the phone number we should call.',
       phone_country_code: 'Choose your country code, then enter the rest of the number.',
       phone_invalid: 'This phone number is not valid for the country code you chose. Check the country code and the digits.',
       companyType_required: 'Choose the option that best describes you.',
@@ -38,8 +38,8 @@ export const BOOK_STRINGS = {
     confirmedTitle: 'Your call is booked',
     pendingTitle: 'Your request was sent',
     previewTitle: 'Preview: nothing was sent',
-    confirmedLead: 'Federico will call the number you gave at this time.',
-    pendingLead: 'This time is not confirmed yet. Federico will contact you on the number you gave to confirm it, or to suggest another time.',
+    confirmedLead: 'We will call the number you gave at this time.',
+    pendingLead: 'This time is not confirmed yet. We will contact you on the number you gave to confirm it, or to suggest another time.',
     previewLead: 'This is what a visitor will see after booking, once booking is connected.',
     dtDate: 'Date', dtTime: 'Time', dtZone: 'Time zone', dtLength: 'Length',
     minutes: 'minutes',
@@ -52,8 +52,8 @@ export const BOOK_STRINGS = {
     manageConfirmCancel: 'Yes, cancel the call',
     manageKeep: 'Keep the call',
     cancelQuestion: 'Cancel this call? This cannot be undone.',
-    cancelled: 'Your call is cancelled. Federico has been told.',
-    rescheduled: 'Your call has been moved. Federico has been told.',
+    cancelled: 'Your call is cancelled. We have been notified.',
+    rescheduled: 'Your call has been moved. We have been notified.',
     saveNewTime: 'Move my call to this time',
     pendingStatus: 'Pending confirmation',
     bookAnother: 'Book a new call',
@@ -61,7 +61,7 @@ export const BOOK_STRINGS = {
   es: {
     loading: 'Cargando horarios disponibles…',
     noTimes: 'No hay horarios disponibles este día. Elija otro día.',
-    noSlots: `No hay horarios disponibles en este momento. Escriba a ${FACTS.email} y Federico buscará un horario con usted.`,
+    noSlots: `No hay horarios disponibles en este momento. Escriba a ${FACTS.email} y buscaremos un horario con usted.`,
     pickDayFirst: 'Elija un día para ver los horarios.',
     tzShown: 'Los horarios se muestran en',
     submitBook: 'Agendar una llamada',
@@ -69,7 +69,7 @@ export const BOOK_STRINGS = {
     submitPreview: 'Agendar una llamada (vista previa)',
     sending: 'Enviando…',
     previewNotice: '<p><strong>Vista previa.</strong> La reserva aún no está conectada, así que nada de lo que escriba aquí se envía. Los horarios que ve son de ejemplo.</p>',
-    requestNotice: '<p><strong>Su horario quedará como solicitud.</strong> El calendario en línea no está disponible en este momento. Federico recibirá su solicitud y le confirmará el horario.</p>',
+    requestNotice: '<p><strong>Su horario quedará como solicitud.</strong> El calendario en línea no está disponible en este momento. Recibiremos su solicitud y le confirmaremos el horario.</p>',
     unavailableNotice: `<p><strong>La reserva en línea no está disponible en este momento.</strong> Escriba a <a href="mailto:${FACTS.email}">${FACTS.email}</a> con un horario que le convenga o vuelva a intentarlo más tarde.</p>`,
     errorSummary: 'Corrija lo siguiente para continuar:',
     errors: {
@@ -77,7 +77,7 @@ export const BOOK_STRINGS = {
       name_required: 'Escriba su nombre.',
       name_too_long: 'Su nombre debe tener 100 caracteres o menos.',
       name_invalid: 'Escriba su nombre con letras. Puede usar acentos, guiones y apóstrofos.',
-      phone_required: 'Escriba el número de teléfono al que Federico debe llamar.',
+      phone_required: 'Escriba el número de teléfono al que debemos llamar.',
       phone_country_code: 'Elija su código de país y luego escriba el resto del número.',
       phone_invalid: 'Este número de teléfono no es válido para el código de país elegido. Revise el código de país y los dígitos.',
       companyType_required: 'Elija la opción que mejor le describa.',
@@ -94,8 +94,8 @@ export const BOOK_STRINGS = {
     confirmedTitle: 'Su llamada quedó agendada',
     pendingTitle: 'Su solicitud fue enviada',
     previewTitle: 'Vista previa: no se envió nada',
-    confirmedLead: 'Federico llamará a esa hora al número que indicó.',
-    pendingLead: 'Este horario aún no está confirmado. Federico le contactará al número que indicó para confirmarlo o proponerle otro horario.',
+    confirmedLead: 'Le llamaremos a esa hora al número que indicó.',
+    pendingLead: 'Este horario aún no está confirmado. Le contactaremos al número que indicó para confirmarlo o proponerle otro horario.',
     previewLead: 'Esto es lo que verá cada visitante después de agendar, cuando la reserva esté conectada.',
     dtDate: 'Fecha', dtTime: 'Hora', dtZone: 'Zona horaria', dtLength: 'Duración',
     minutes: 'minutos',
@@ -108,8 +108,8 @@ export const BOOK_STRINGS = {
     manageConfirmCancel: 'Sí, cancelar la llamada',
     manageKeep: 'Mantener la llamada',
     cancelQuestion: '¿Cancelar esta llamada? No se puede deshacer.',
-    cancelled: 'Su llamada quedó cancelada. Ya se le avisó a Federico.',
-    rescheduled: 'Su llamada se cambió de horario. Ya se le avisó a Federico.',
+    cancelled: 'Su llamada quedó cancelada. Ya recibimos el aviso.',
+    rescheduled: 'Su llamada se cambió de horario. Ya recibimos el aviso.',
     saveNewTime: 'Cambiar mi llamada a este horario',
     pendingStatus: 'Pendiente de confirmación',
     bookAnother: 'Agendar una llamada nueva',
@@ -165,7 +165,7 @@ export const bookPage = {
               <p class="error" id="name-error"></p>
             </div>
             <fieldset class="field" aria-describedby="phone-hint phone-error">
-              <legend>${L('Phone number Federico should call', 'Número de teléfono al que Federico debe llamar')}</legend>
+              <legend>${L('Phone number we should call', 'Número de teléfono al que debemos llamar')}</legend>
               <span class="hint" id="phone-hint">${L('Choose your country code, then the rest of the number. International numbers are welcome.', 'Elija su código de país y luego el resto del número. Se aceptan números internacionales.')}</span>
               <div class="phone-row">
                 <div><label for="cc">${L('Country code', 'Código de país')}</label><select id="cc" name="cc" autocomplete="tel-country-code"></select></div>
@@ -184,7 +184,7 @@ export const bookPage = {
             <div class="hp" aria-hidden="true"><label for="website">Website</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
           </fieldset>
 
-          <p class="privacy-note">${L('Federico will call this number about this appointment only. It will not be added to any marketing list. <a href="privacy.html#booking">Privacy notice</a>', 'Federico llamará a este número solo por esta cita. No se agregará a ninguna lista de marketing. <a href="privacy.html#booking">Aviso de privacidad</a>')}</p>
+          <p class="privacy-note">${L('We will call this number about this appointment only. It will not be added to any marketing list. <a href="privacy.html#booking">Privacy notice</a>', 'Llamaremos a este número solo por esta cita. No se agregará a ninguna lista de marketing. <a href="privacy.html#booking">Aviso de privacidad</a>')}</p>
           <p class="error" id="form-error" role="alert"></p>
           <button type="submit" class="btn btn-primary" id="submit-btn">${L('Book a call', 'Agendar una llamada')}</button>
         </form>
@@ -210,7 +210,7 @@ export const bookPage = {
       <h2>${L('What to expect', 'Qué esperar')}</h2>
       <ol>
         <li>${L('You pick a time in your own time zone.', 'Usted elige un horario en su propia zona horaria.')}</li>
-        <li>${L('Federico calls the number you give at that time.', 'Federico llama a esa hora al número que usted indique.')}</li>
+        <li>${L('We call the number you give at that time.', 'Le llamamos a esa hora al número que usted indique.')}</li>
         <li>${L(`In ${FACTS.callMinutes} minutes you'll know whether the service fits and what it costs.`, `En ${FACTS.callMinutes} minutos sabrá si el servicio le conviene y cuánto cuesta.`)}</li>
       </ol>
       <p class="small muted">${L(`Prefer email? Write to <a href="mailto:${FACTS.email}">${FACTS.email}</a>.`, `¿Prefiere el correo? Escriba a <a href="mailto:${FACTS.email}">${FACTS.email}</a>.`)}</p>

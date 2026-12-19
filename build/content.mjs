@@ -56,7 +56,7 @@ function steps(L) {
 function firstCall(L) {
   return `<ol class="steps">
   <li><h3>${L('Pick a time', 'Elija un horario')}</h3><p>${L(`Choose a ${FACTS.callMinutes}-minute slot in your own time zone and leave a phone number. You can book from anywhere.`, `Elija un espacio de ${FACTS.callMinutes} minutos en su propia zona horaria y deje un número de teléfono. Puede agendar desde cualquier lugar.`)}</p></li>
-  <li><h3>${L('Federico calls you', 'Federico le llama')}</h3><p>${L("At that time, Federico calls the number you gave. You'll talk through how your calls are handled today and where new inquiries should go.", 'A esa hora, Federico llamará al número que indicó. Hablarán de cómo se atienden hoy sus llamadas y a dónde deberían llegar las consultas nuevas.')}</p></li>
+  <li><h3>${L('We call you', 'Le llamamos')}</h3><p>${L("At that time, we call the number you gave. You'll talk through how your calls are handled today and where new inquiries should go.", 'A esa hora, le llamaremos al número que indicó. Hablarán de cómo se atienden hoy sus llamadas y a dónde deberían llegar las consultas nuevas.')}</p></li>
   <li><h3>${L('You decide', 'Usted decide')}</h3><p>${L('If it fits, the price and scope go into a written service agreement before any work starts.', 'Si le conviene, el precio y el alcance se fijan en un contrato de servicio por escrito antes de empezar cualquier trabajo.')}</p></li>
 </ol>`;
 }
@@ -207,7 +207,7 @@ export const pages = {
 <section class="band">
   <div class="wrap">
     <h2>${L('Talk it through in 15 minutes', 'Háblelo en 15 minutos')}</h2>
-    <p class="muted">${L('Pick a time that suits you. Federico will call you.', 'Elija el horario que le convenga. Federico le llamará.')}</p>
+    <p class="muted">${L('Pick a time that suits you. We will call you.', 'Elija el horario que le convenga. Le llamaremos.')}</p>
     <div class="actions"><a class="btn btn-primary" href="book.html">${L('Book a call', 'Agendar una llamada')}</a></div>
   </div>
 </section>`,
@@ -321,8 +321,8 @@ export const pages = {
       '<p>The Monthly Retainer covers server uptime, ongoing server management and API maintenance, and optimization as your call volume grows. Any specific response times are set in your service agreement.</p>',
       '<p>La cuota mensual cubre la disponibilidad del servidor, la administración continua del servidor y el mantenimiento de las API, y la optimización a medida que crece su volumen de llamadas. Los tiempos de respuesta específicos se establecen en su contrato de servicio.</p>')}
     ${q('remote', 'Do you work remotely? I am not in Florida.', '¿Trabajan a distancia? No estoy en Florida.',
-      '<p>You can book the first call from anywhere: choose a time in your own time zone, and Federico calls the number you give, including international numbers. The service is focused on South Florida law firms, so tell us where you are on the call and we will tell you plainly whether we can help.</p>',
-      '<p>Puede agendar la primera llamada desde cualquier lugar: elija un horario en su propia zona horaria y Federico llamará al número que indique, incluso si es internacional. El servicio está enfocado en bufetes del sur de Florida; díganos en la llamada dónde está y le diremos con franqueza si podemos ayudarle.</p>')}
+      '<p>You can book the first call from anywhere: choose a time in your own time zone, and we call the number you give, including international numbers. The service is focused on South Florida law firms, so tell us where you are on the call and we will tell you plainly whether we can help.</p>',
+      '<p>Puede agendar la primera llamada desde cualquier lugar: elija un horario en su propia zona horaria y le llamaremos al número que indique, incluso si es internacional. El servicio está enfocado en bufetes del sur de Florida; díganos en la llamada dónde está y le diremos con franqueza si podemos ayudarle.</p>')}
     ${q('prepare', 'What should I prepare for the first call?', '¿Qué debo preparar para la primera llamada?',
       '<ul><li>How calls reach your firm today, and what happens when nobody answers.</li><li>Which phone provider or system your office number uses, if you know.</li><li>Where new inquiries should end up: an intake form, a calendar or a person.</li><li>Roughly how many calls you miss in a typical week, if you know.</li></ul><p>None of this is required. A rough idea is enough.</p>',
       '<ul><li>Cómo llegan hoy las llamadas a su bufete y qué pasa cuando nadie contesta.</li><li>Qué proveedor o sistema telefónico usa el número de su oficina, si lo sabe.</li><li>A dónde deben llegar las consultas nuevas: un formulario de admisión, un calendario o una persona.</li><li>Cuántas llamadas pierde aproximadamente en una semana normal, si lo sabe.</li></ul><p>Nada de esto es obligatorio. Basta con una idea general.</p>')}
@@ -330,8 +330,8 @@ export const pages = {
       `<p>After you book, the confirmation page gives you a private link to reschedule or cancel. Save it. You can also email <a href="mailto:${FACTS.email}">${FACTS.email}</a>.</p>`,
       `<p>Al agendar, la página de confirmación le da un enlace privado para cambiar o cancelar la cita. Guárdelo. También puede escribir a <a href="mailto:${FACTS.email}">${FACTS.email}</a>.</p>`)}
     ${q('number', 'What happens to the phone number I give?', '¿Qué pasa con el número de teléfono que doy?',
-      '<p>Federico uses it to call you about the appointment you booked. It is not added to any marketing list and is not sold. See the <a href="privacy.html#booking">privacy notice</a>.</p>',
-      '<p>Federico lo usa para llamarle por la cita que agendó. No se agrega a ninguna lista de marketing ni se vende. Consulte el <a href="privacy.html#booking">aviso de privacidad</a>.</p>')}
+      '<p>We use it only to call you about the appointment you booked. It is not added to any marketing list and is not sold. See the <a href="privacy.html#booking">privacy notice</a>.</p>',
+      '<p>Lo usamos solo para llamarle por la cita que agendó. No se agrega a ninguna lista de marketing ni se vende. Consulte el <a href="privacy.html#booking">aviso de privacidad</a>.</p>')}
     ${q('individual', 'I am not a law firm. Can I still ask?', 'No soy un bufete. ¿Puedo preguntar de todos modos?',
       '<p>Yes. Choose "Individual / Not representing a company" or "Other" when you book.</p>',
       '<p>Sí. Al agendar, elija «Particular / No represento a una empresa» u «Otro».</p>')}
