@@ -62,7 +62,7 @@ function layout(key, lang, page) {
 
   const jsonld = key === 'index' ? `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'ProfessionalService', name: FACTS.legalName,
-    url: canonical, email: FACTS.email, description: desc, areaServed: 'South Florida',
+    url: canonical, logo: `${SITE}/assets/img/icon-512.png`, email: FACTS.email, description: desc, areaServed: 'South Florida',
     address: { '@type': 'PostalAddress', addressLocality: 'Pembroke Pines', addressRegion: 'FL', addressCountry: 'US' },
     makesOffer: [
       { '@type': 'Offer', name: 'Architecture Fee', price: FACTS.architectureFee, priceCurrency: 'USD' },
@@ -95,10 +95,18 @@ ${PREVIEW && key === 'index' && lang === 'en' ? '<meta name="claude:search" cont
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:locale" content="${lang === 'es' ? 'es_US' : 'en_US'}">
-<meta name="twitter:card" content="summary">
+<meta property="og:site_name" content="Discrete Logic Systems">
+<meta property="og:image" content="${SITE}/assets/img/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Discrete Logic Systems">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="${up}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}assets/css/site.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310243A'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-weight='700' font-size='16' text-anchor='middle' fill='%23FAF8F4'%3EDL%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="${up}favicon.ico" sizes="48x48">
+<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
+<link rel="manifest" href="${up}site.webmanifest">
 ${jsonld}
 <script src="${up}assets/js/consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-8GK0X6ZLC6"></script>
@@ -107,7 +115,7 @@ ${jsonld}
 <a class="skip" href="#main">${L('Skip to content', 'Saltar al contenido')}</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="wordmark" href="index.html">Discrete Logic <span>Systems</span></a>
+    <a class="logo" href="index.html"><img src="${up}assets/img/logo.svg" width="237" height="28" alt="Discrete Logic Systems"></a>
     ${langSwitch('header-lang')}
     <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">${L('Menu', 'Menú')}</button>
     <nav class="nav" id="site-nav" aria-label="${L('Main', 'Principal')}">
@@ -171,6 +179,7 @@ if (fs.existsSync(vendorSrc)) fs.copyFileSync(vendorSrc, vendorDst);
 
 if (OUT !== ROOT) {
   fs.cpSync(path.join(ROOT, 'assets'), path.join(OUT, 'assets'), { recursive: true });
+  for (const f of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png', 'site.webmanifest']) fs.copyFileSync(path.join(ROOT, f), path.join(OUT, f));
 }
 
 const urls = Object.keys(ALL).flatMap((k) => [`${SITE}/${k === 'index' ? '' : k + '.html'}`, `${SITE}/es/${k === 'index' ? '' : k + '.html'}`]);
