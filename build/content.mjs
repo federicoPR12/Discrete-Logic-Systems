@@ -192,6 +192,20 @@ export const pages = {
   </div>
 </section>
 
+<section id="about">
+  <div class="wrap two-col">
+    <div>
+      <h2>${L("Who you'll be working with", 'Con quién va a trabajar')}</h2>
+    </div>
+    <div>
+      <p>${L(`${FACTS.legalName} is a Florida technology company based in Pembroke Pines. We build and maintain missed-call systems for law firms, in English and Spanish.`, `${FACTS.legalName} es una empresa de tecnología de Florida con sede en Pembroke Pines. Creamos y mantenemos sistemas para llamadas perdidas de bufetes de abogados, en inglés y español.`)}</p>
+      <p>${L('Federico Pardinas, the owner, builds each system and answers your questions himself. He studies computer science and artificial intelligence at Purdue University.', 'Federico Pardinas, el dueño, crea cada sistema y responde personalmente a sus preguntas. Estudia informática e inteligencia artificial en Purdue University.')}</p>
+      <p>${L('Before any work starts, you get the price and scope in writing. There is no long-term commitment.', 'Antes de empezar cualquier trabajo, recibe el precio y el alcance por escrito. No hay compromiso a largo plazo.')}</p>
+      <p class="muted small">${L('You can verify the company on Florida\'s <a href="https://search.sunbiz.org/Inquiry/CorporationSearch/ByDocumentNumber">Sunbiz.org</a>, document number L26000294200.', 'Puede verificar la empresa en <a href="https://search.sunbiz.org/Inquiry/CorporationSearch/ByDocumentNumber">Sunbiz.org</a>, el registro de empresas de Florida, con el número de documento L26000294200.')}</p>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap two-col">
     <div>
