@@ -8,6 +8,7 @@ from playwright.async_api import async_playwright
 LIVE, PREVIEW, MOCK = 'http://localhost:8080', 'http://localhost:8081', 'http://127.0.0.1:9999'
 AXE = open('/home/claude/discrete-logic-systems/api/node_modules/axe-core/axe.min.js').read()
 results = []
+visitors = 0
 
 def mock(path, body=None):
     req = urllib.request.Request(MOCK + path, data=json.dumps(body).encode() if body is not None else None, method='POST' if body is not None else 'GET')
@@ -20,6 +21,14 @@ async def new_page(b, w, h, locale='en-US', tz='America/New_York', bypass=False)
     ctx = await b.new_context(viewport={'width': w, 'height': h}, locale=locale, timezone_id=tz, bypass_csp=bypass)
     await ctx.add_init_script("localStorage.setItem('dls_cookie_consent','declined')")
     await ctx.route(re.compile(r'googletagmanager|google-analytics'), lambda r: r.abort())
+    # Each test visitor gets their own address, so the hourly booking limit
+    # applies per visitor as it does in real use.
+    global visitors
+    visitors += 1
+    ip = f'10.1.0.{visitors}'
+    async def as_visitor(route):
+        await route.continue_(headers={**route.request.headers, 'cf-connecting-ip': ip})
+    await ctx.route(re.compile(r'localhost:8787'), as_visitor)
     return ctx, await ctx.new_page()
 
 async def pick_slot(pg, day_index=2, time_index=1):
@@ -193,7 +202,7 @@ async def main():
         await pg.keyboard.press('ArrowRight')
         await pg.keyboard.press('Tab'); await pg.keyboard.press('ArrowRight')
         t = await pg.locator('#times input:checked').count()
-        ring = await pg.evaluate("getComputedStyle(document.activeElement.nextElementSibling).boxShadow")
+        ring = await pg.evaluate("getComputedStyle(document.activeElement.nextElementSibling).outlineStyle")
         await pg.keyboard.press('Tab'); await pg.keyboard.type('Keyboard Person')
         await pg.keyboard.press('Tab'); await pg.keyboard.press('Tab'); await pg.keyboard.type('3055550199')
         await pg.keyboard.press('Tab'); await pg.keyboard.press('ArrowDown')
@@ -202,18 +211,41 @@ async def main():
         check('Keyboard only: language switch, menu, day/time picker and form all work', f.strip() == 'Español' and menu_open == 'true' and t == 1 and ring != 'none', f'{f!r} {menu_open} {t} {ring[:30]}')
         await ctx.close()
 
+        # Missed-call demo: English and Spanish, plus a prefilled link and safe text handling
+        for lang, w in [('', 390), ('/es', 1440)]:
+            ctx, pg = await new_page(b, w, 844)
+            errors, outside = [], []
+            pg.on('pageerror', lambda e: errors.append(str(e)))
+            await pg.goto(f'{LIVE}{lang}/demo.html#firm=' + '%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E%20Law')
+            pg.on('request', lambda r: outside.append(r.url))
+            await pg.click('#call')
+            await pg.wait_for_selector('#texts:not([hidden])', timeout=9000)
+            first = await pg.locator('#log .them').first.inner_text()
+            await pg.click('#picks button >> nth=0')
+            await pg.fill('#msg', 'A visa question <b>today</b>'); await pg.keyboard.press('Enter')
+            cards = await pg.locator('#inbox .mail').count()
+            top = await pg.locator('#inbox .mail').first.inner_text()
+            await pg.fill('#msg', 'STOP'); await pg.keyboard.press('Enter')
+            await pg.fill('#msg', 'hello'); await pg.keyboard.press('Enter')
+            silent = await pg.locator('#log p').last.get_attribute('class')
+            injected = await pg.locator('#log img, #log b, #inbox .mail img, #dial-name img').count()
+            over = await pg.evaluate('document.documentElement.scrollWidth - innerWidth')
+            await pg.click('#again'); back = await pg.is_visible('#call')
+            check(f'Demo {lang or "/en"}: call, texts, staff emails, STOP and restart', '<img src=x onerror=alert(1)> Law' in first and cards == 3 and '<b>today</b>' in top and 'me' in silent and injected == 0 and over <= 0 and back and not errors and not [u for u in outside if not u.startswith(LIVE)], f'{cards} {silent} {injected} {over} {errors} {outside}')
+            await ctx.close()
+
         # Automated WCAG 2.2 AA scan of every page, both languages, phone and desktop
         problems = []
         for w, h in [(390, 844), (1440, 900)]:
             ctx, pg = await new_page(b, w, h, bypass=True)
             for lang in ['', '/es']:
-                for page in ['index', 'services', 'pricing', 'faq', 'book', 'privacy', 'terms', 'accessibility']:
+                for page in ['index', 'services', 'demo', 'pricing', 'faq', 'book', 'privacy', 'terms', 'accessibility']:
                     await pg.goto(f'{LIVE}{lang}/{page}.html'); await pg.wait_for_timeout(300)
                     await pg.add_script_tag(content=AXE)
                     r = await pg.evaluate("axe.run(document, {runOnly: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']}).then(r => r.violations.map(v => v.id + ':' + v.nodes.length))")
                     if r: problems.append(f'{lang or "/en"}/{page}@{w}: {r}')
             await ctx.close()
-        check('axe WCAG 2.2 AA scan: no violations on 32 page views', not problems, '; '.join(problems))
+        check('axe WCAG 2.2 AA scan: no violations on 36 page views', not problems, '; '.join(problems))
         await b.close()
 
     for r in results: print(' | '.join(r))

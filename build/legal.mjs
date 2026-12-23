@@ -10,7 +10,7 @@ export const privacy = {
   title: ['Privacy notice', 'Aviso de privacidad'],
   description: ['How Discrete Logic Systems collects, uses and protects information, including the details you give when you book a call.', 'Cómo Discrete Logic Systems recopila, usa y protege la información, incluidos los datos que usted da al agendar una llamada.'],
   body: (L) => `
-<section class="hero"><div class="wrap legal">
+<section class="f-white after-hero"><div class="wrap legal">
 <h1>${L('Privacy notice', 'Aviso de privacidad')}</h1>
 <p class="muted">${L('Effective date', 'Fecha de vigencia')}: ${L(EFFECTIVE.en, EFFECTIVE.es)}</p>
 <p>${L(`This notice explains how ${FACTS.legalName} ("Discrete Logic Systems," "we," "us") collects, uses and protects information through this website and through the missed-call intake services we provide to law firms. Questions: ${mail}.`, `Este aviso explica cómo ${FACTS.legalName} («Discrete Logic Systems», «nosotros») recopila, usa y protege la información a través de este sitio web y de los servicios de admisión de llamadas perdidas que prestamos a bufetes de abogados. Preguntas: ${mail}.`)}</p>
@@ -135,7 +135,7 @@ export const terms = {
   title: ['Terms of use', 'Condiciones de uso'],
   description: ['Terms of use for discretelogicsystems.com, including SMS terms.', 'Condiciones de uso de discretelogicsystems.com, incluidas las condiciones de SMS.'],
   body: (L) => `
-<section class="hero"><div class="wrap legal">
+<section class="f-white after-hero"><div class="wrap legal">
 <h1>${L('Terms of use', 'Condiciones de uso')}</h1>
 <p class="muted">${L('Effective date', 'Fecha de vigencia')}: ${L(EFFECTIVE.en, EFFECTIVE.es)}</p>
 <p>${L(`These Terms of Use govern your use of discretelogicsystems.com (the "Site"), operated by ${FACTS.legalName} ("Discrete Logic Systems," "we," "us"). By using the Site, you agree to these terms. If you do not agree, do not use the Site.`, `Estas Condiciones de uso rigen el uso de discretelogicsystems.com (el «Sitio»), operado por ${FACTS.legalName} («Discrete Logic Systems», «nosotros»). Al usar el Sitio, usted acepta estas condiciones. Si no las acepta, no use el Sitio.`)}</p>
@@ -184,7 +184,7 @@ export const accessibility = {
   title: ['Accessibility statement', 'Declaración de accesibilidad'],
   description: ['How Discrete Logic Systems makes this website usable for everyone, and how to report a problem.', 'Cómo Discrete Logic Systems hace que este sitio sea utilizable para todos y cómo informar un problema.'],
   body: (L) => `
-<section class="hero"><div class="wrap legal">
+<section class="f-white after-hero"><div class="wrap legal">
 <h1>${L('Accessibility statement', 'Declaración de accesibilidad')}</h1>
 <p class="muted">${L('Effective date', 'Fecha de vigencia')}: ${L(EFFECTIVE.en, EFFECTIVE.es)}</p>
 <p>${L(`${FACTS.legalName} wants everyone, including people with disabilities, to be able to use this website.`, `${FACTS.legalName} quiere que todas las personas, incluidas las personas con discapacidad, puedan usar este sitio web.`)}</p>

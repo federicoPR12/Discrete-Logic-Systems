@@ -2,6 +2,8 @@
 // periods, inclusions) live in FACTS so both languages always match.
 // L(en, es) returns the text for the page being built.
 
+import { start, step } from '../assets/js/demo-flow.js';
+
 export const FACTS = {
   email: 'federico@discretelogicsystems.com',
   legalName: 'Discrete Logic Systems LLC',
@@ -34,16 +36,27 @@ function includesList(L, lang) {
   return `<ul class="includes">${FACTS.includes.map(([en, es]) => `<li>${lang === 'es' ? es : en}</li>`).join('')}</ul>`;
 }
 
-function transcript(L) {
+// The example shows the real texts: both the site and the demo use the
+// service's own conversation file, assets/js/demo-flow.js.
+function transcript(L, lang) {
+  const firm = { smsName: 'Rivera & Lopez Law', spanish: true, defaultLang: lang, intakeUrl: 'rivlaw.example/start', intakeUrlEs: 'rivlaw.example/inicio' };
+  const first = start(firm);
+  const second = step(firm, first.state, '1');
+  const html = (t) => t.replace(/&/g, '&amp;');
   return `<figure class="transcript" aria-label="${L('Example: a missed call answered by text', 'Ejemplo: una llamada perdida que recibe respuesta por mensaje de texto')}">
-  <figcaption>${L('Example only. The firm name, number and wording are made up.', 'Solo es un ejemplo. El nombre del bufete, el número y el texto son ficticios.')}</figcaption>
+  <div class="screen">
+  <figcaption>${L('An example. The law firm is made up.', 'Un ejemplo. El bufete es ficticio.')}</figcaption>
   <div class="event"><span>${L('Missed call', 'Llamada perdida')}</span><strong>7:42 PM</strong></div>
-  <p class="msg out">${L('Hi, this is Rivera &amp; Lopez Law. Sorry we missed your call. Are you a new client or an existing client? Reply 1 for new, 2 for existing.', 'Hola, le saluda Rivera &amp; Lopez Law. Lamentamos no haber podido atender su llamada. ¿Es usted cliente nuevo o actual? Responda 1 si es nuevo o 2 si ya es cliente.')}</p>
+  <p class="msg out">${html(first.text)}</p>
   <p class="msg in">1</p>
-  <p class="msg out">${L('Thank you. Tell us about your case and pick a time to speak with our team here: rivlaw.example/intake. Msg &amp; data rates may apply. Reply STOP to opt out, HELP for help.', 'Gracias. Cuéntenos sobre su caso y elija un horario para hablar con nuestro equipo aquí: rivlaw.example/admision. Pueden aplicarse cargos por mensajes y datos. Responda STOP para no recibir más mensajes o HELP para obtener ayuda.')}</p>
-  <p class="route">${L('Logged as a new inquiry. Intake form sent. Staff notified.', 'Registrada como consulta nueva. Se envió el formulario de admisión. Se avisó al personal.')}</p>
+  <p class="msg out">${html(second.reply)}</p>
+  <p class="route">${L('Staff get an email: new client inquiry.', 'El personal recibe un correo: consulta de cliente nuevo.')}</p>
+  </div>
 </figure>`;
 }
+
+// Decorative row of law books at the foot of a colored heading.
+export const shelf = (color, lang) => `<img class="shelf" src="${lang === 'es' ? '../' : ''}assets/img/shelf-${color}.svg" alt="" width="260" height="140">`;
 
 function steps(L) {
   return `<ol class="steps">
@@ -54,7 +67,7 @@ function steps(L) {
 }
 
 function firstCall(L) {
-  return `<ol class="steps">
+  return `<ol class="steps across">
   <li><h3>${L('Pick a time', 'Elija un horario')}</h3><p>${L(`Choose a ${FACTS.callMinutes}-minute slot in your own time zone and leave a phone number. You can book from anywhere.`, `Elija un espacio de ${FACTS.callMinutes} minutos en su propia zona horaria y deje un número de teléfono. Puede agendar desde cualquier lugar.`)}</p></li>
   <li><h3>${L('We call you', 'Le llamamos')}</h3><p>${L("At that time, we call the number you gave. You'll talk through how your calls are handled today and where new inquiries should go.", 'A esa hora, le llamaremos al número que indicó. Hablarán de cómo se atienden hoy sus llamadas y a dónde deberían llegar las consultas nuevas.')}</p></li>
   <li><h3>${L('You decide', 'Usted decide')}</h3><p>${L('If it fits, the price and scope go into a written service agreement before any work starts.', 'Si le conviene, el precio y el alcance se fijan en un contrato de servicio por escrito antes de empezar cualquier trabajo.')}</p></li>
@@ -71,9 +84,9 @@ const SOURCES = {
 function missedCallStats(L) {
   const clio = `<cite><a href="${SOURCES.clio}" rel="noopener">${L('Clio, Legal Trends Report 2024', 'Clio, Legal Trends Report 2024')}</a>. ${L('Secret-shopper calls to 500 law firms, June–July 2024.', 'Llamadas de cliente incógnito a 500 bufetes, junio y julio de 2024.')}</cite>`;
   return `<ul class="stats">
-  <li><strong class="stat">40%</strong><p>${L('of law firms answered the phone when a potential client called. In 2019 it was 56%.', 'de los bufetes contestaron el teléfono cuando llamó un posible cliente. En 2019 fue el 56 %.')}</p>${clio}</li>
-  <li><strong class="stat">48%</strong><p>${L('of law firms could not be reached by phone at all, even counting the ones that called back.', 'de los bufetes no pudieron ser contactados por teléfono, incluso contando los que devolvieron la llamada.')}</p>${clio}</li>
-  <li><strong class="stat">78%</strong><p>${L('of consumers say they have given up on a business after a call went unanswered. 21% immediately call another business.', 'de los consumidores dicen que han dejado de lado un negocio después de una llamada sin respuesta. El 21 % llama de inmediato a otro negocio.')}</p><cite><a href="${SOURCES.callrail}" rel="noopener">CallRail</a>. ${L('Survey of 1,000 US consumers, published 2025.', 'Encuesta a 1000 consumidores de EE. UU., publicada en 2025.')}</cite></li>
+  <li class="f-oxblood"><strong class="stat">40%</strong><p>${L('of law firms answered the phone when a potential client called. In 2019 it was 56%.', 'de los bufetes contestaron el teléfono cuando llamó un posible cliente. En 2019 fue el 56 %.')}</p>${clio}</li>
+  <li class="f-sky"><strong class="stat">48%</strong><p>${L('of law firms could not be reached by phone at all, even counting the ones that called back.', 'de los bufetes no pudieron ser contactados por teléfono, incluso contando los que devolvieron la llamada.')}</p>${clio}</li>
+  <li class="f-blush"><strong class="stat">78%</strong><p>${L('of consumers say they have given up on a business after a call went unanswered. 21% immediately call another business.', 'de los consumidores dicen que han dejado de lado un negocio después de una llamada sin respuesta. El 21 % llama de inmediato a otro negocio.')}</p><cite><a href="${SOURCES.callrail}" rel="noopener">CallRail</a>. ${L('Survey of 1,000 US consumers, published 2025.', 'Encuesta a 1000 consumidores de EE. UU., publicada en 2025.')}</cite></li>
 </ul>
 <p class="muted small">${L('Clio sells law practice software and CallRail sells call tracking software. Figures are quoted as published.', 'Clio vende software para la gestión de bufetes y CallRail vende software de seguimiento de llamadas. Las cifras se citan tal como se publicaron.')}</p>`;
 }
@@ -115,15 +128,17 @@ function ledger(L, lang, { headingLevel = 'h2' } = {}) {
   return `<div class="ledger">
   <${H} class="ledger-title">${FACTS.packageName[lang]}</${H}>
   <p class="muted">${L("Custom-built to your firm's workflow. Not a template. Not a plugin.", 'Hecho a la medida del flujo de trabajo de su bufete. No es una plantilla ni un complemento.')}</p>
-  <div class="ledger-row" id="architecture-fee">
+  <div class="prices">
+  <div class="ledger-row f-oxblood" id="architecture-fee">
     <div><h3>${L('Architecture Fee', 'Tarifa de arquitectura')}</h3><span class="tag once">${L('One-time charge', 'Pago único')}</span></div>
     <div class="amount">${money(FACTS.architectureFee, lang)}<small>${L('one-time', 'una sola vez')}</small></div>
     <p>${L('Custom routing logic built and deployed for your firm.', 'Lógica de enrutamiento personalizada, creada y puesta en marcha para su bufete.')}</p>
   </div>
-  <div class="ledger-row" id="monthly-retainer">
+  <div class="ledger-row f-sky" id="monthly-retainer">
     <div><h3>${L('Monthly Retainer', 'Cuota mensual de mantenimiento')}</h3><span class="tag recurring">${L('Recurring, every month', 'Recurrente, cada mes')}</span></div>
     <div class="amount">${money(FACTS.monthlyRetainer, lang)}<small>${L('per month', 'al mes')}</small></div>
     <p>${L('Server uptime, API connections, and ongoing optimization.', 'Disponibilidad del servidor, conexiones de API y optimización continua.')}</p>
+  </div>
   </div>
   <p class="ledger-note">${L('Prices in US dollars. No long-term commitment, no per-seat licensing, no hidden charges. Every engagement is covered by a written service agreement, which controls if anything differs from this page.', 'Precios en dólares estadounidenses. Sin compromiso a largo plazo, sin licencias por usuario y sin cargos ocultos. Cada contratación se rige por un contrato de servicio por escrito, que prevalece si algo difiere de esta página.')}</p>
 </div>`;
@@ -134,22 +149,22 @@ export const pages = {
     title: ['Missed-call intake automation for law firms', 'Automatización de admisión de llamadas perdidas para bufetes'],
     description: ["When a call to your law firm goes unanswered, the caller gets a text from your office number and is routed to your intake form or calendar. $800 one-time, $175 per month.", 'Cuando nadie contesta una llamada a su bufete, la persona recibe un mensaje de texto desde el número de su oficina y se dirige a su formulario de admisión o a su calendario. US$800 una sola vez y US$175 al mes.'],
     body: (L, lang) => `
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
+<section class="hero home f-green">
+  <div class="home-grid">
+    <div class="home-copy">
       <h1>${L("Missed calls shouldn't cost your firm new clients.", 'Una llamada perdida no debería costarle clientes nuevos a su bufete.')}</h1>
       <p class="lead">${L('When a call to your law firm goes unanswered, the caller gets a text from your office number right away and is sent to your intake form or calendar.', 'Cuando nadie contesta una llamada a su bufete, la persona recibe de inmediato un mensaje de texto desde el número de su oficina y se le dirige a su formulario de admisión o a su calendario.')}</p>
       <div class="actions">
         <a class="btn btn-primary" href="book.html">${L('Book a call', 'Agendar una llamada')}</a>
-        <a class="text-link" href="pricing.html">${L('View pricing', 'Ver precios')}</a>
+        <a class="text-link" href="demo.html">${L('Try the demo', 'Pruebe la demostración')}</a>
       </div>
       <p class="price-line muted">${L(`<strong>${money(FACTS.architectureFee, 'en')}</strong> one-time to build, then <strong>${money(FACTS.monthlyRetainer, 'en')}</strong> per month to run.`, `<strong>${money(FACTS.architectureFee, 'es')}</strong> una sola vez por la creación y luego <strong>${money(FACTS.monthlyRetainer, 'es')}</strong> al mes por el funcionamiento.`)}</p>
     </div>
-    ${transcript(L)}
+    <img class="office" src="${lang === 'es' ? '../' : ''}assets/img/office.svg" width="640" height="640" alt="${L('Illustration: an empty law office at dusk. A desk phone is ringing beside a lamp and a row of law books.', 'Ilustración: un bufete vacío al atardecer. El teléfono del escritorio suena junto a una lámpara y una fila de libros de derecho.')}">
   </div>
 </section>
 
-<section>
+<section class="f-white">
   <div class="wrap">
     <div class="section-intro">
       <h2>${L('What a missed call costs', 'Lo que cuesta una llamada perdida')}</h2>
@@ -160,18 +175,21 @@ export const pages = {
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="section-intro">
-      <h2>${L('What the service does', 'Qué hace el servicio')}</h2>
-      <p class="lead">${L('Many callers who reach voicemail hang up and call the next firm. This system answers them by text while they are still looking.', 'Muchas de las personas que llegan al buzón de voz cuelgan y llaman a otro bufete. Este sistema les responde por mensaje de texto mientras todavía están buscando.')}</p>
+<section class="f-sky">
+  <div class="wrap how">
+    ${transcript(L, lang)}
+    <div>
+      <div class="section-intro">
+        <h2>${L('What the service does', 'Qué hace el servicio')}</h2>
+        <p class="lead">${L('Many callers who reach voicemail hang up and call the next firm. This system answers them by text while they are still looking.', 'Muchas de las personas que llegan al buzón de voz cuelgan y llaman a otro bufete. Este sistema les responde por mensaje de texto mientras todavía están buscando.')}</p>
+      </div>
+      ${steps(L)}
+      <div class="actions"><a class="btn btn-primary" href="demo.html">${L('Try it with your firm\'s name', 'Pruébelo con el nombre de su bufete')}</a><a class="text-link" href="services.html">${L('Read the full service description', 'Leer la descripción completa del servicio')}</a></div>
     </div>
-    ${steps(L)}
-    <p class="mt-2"><a href="services.html">${L('Read the full service description', 'Leer la descripción completa del servicio')}</a></p>
   </div>
 </section>
 
-<section>
+<section class="f-white">
   <div class="wrap two-col">
     <div>
       <h2>${L('What you get', 'Qué recibe')}</h2>
@@ -182,7 +200,7 @@ export const pages = {
   </div>
 </section>
 
-<section>
+<section class="f-blush">
   <div class="wrap">
     <div class="section-intro">
       <h2>${L('What happens on the first call', 'Qué pasa en la primera llamada')}</h2>
@@ -192,7 +210,7 @@ export const pages = {
   </div>
 </section>
 
-<section id="about">
+<section id="about" class="f-white">
   <div class="wrap two-col">
     <div>
       <h2>${L("Who you'll be working with", 'Con quién va a trabajar')}</h2>
@@ -206,23 +224,25 @@ export const pages = {
   </div>
 </section>
 
-<section>
-  <div class="wrap two-col">
-    <div>
-      <h2>${L('Built for law firms. Open to everyone.', 'Pensado para bufetes. Abierto a todos.')}</h2>
-    </div>
-    <div>
-      <p>${L('The package is designed for law firms, with a focus on South Florida. If you run another kind of business, or you are asking for yourself, you are welcome to book a call and ask whether it fits.', 'El paquete está diseñado para bufetes de abogados, con enfoque en el sur de Florida. Si tiene otro tipo de negocio o pregunta a título personal, puede agendar una llamada y preguntar si le conviene.')}</p>
-      <p class="muted small">${L('Discrete Logic Systems is a technology company, not a law firm, and does not give legal advice.', 'Discrete Logic Systems es una empresa de tecnología, no un bufete de abogados, y no ofrece asesoría legal.')}</p>
-    </div>
+<section class="pair">
+  <div class="f-green" id="custom">
+    <h2>${L('Need something else built?', '¿Necesita otro tipo de software?')}</h2>
+    <p>${L('We also build custom software. Tell us how your office works and what you want to change, and we will design around that. You get the scope and price in writing before any work starts.', 'También creamos software a la medida. Cuéntenos cómo trabaja su oficina y qué quiere cambiar, y lo diseñaremos a partir de eso. Recibe el alcance y el precio por escrito antes de empezar cualquier trabajo.')}</p>
+    <p><a class="go" href="book.html">${L('Book a call to talk about it', 'Agende una llamada para conversarlo')}</a></p>
+  </div>
+  <div class="f-sky">
+    <h2>${L('Built for law firms. Open to everyone.', 'Pensado para bufetes. Abierto a todos.')}</h2>
+    <p>${L('The package is designed for law firms, with a focus on South Florida. If you run another kind of business, or you are asking for yourself, you are welcome to book a call and ask whether it fits.', 'El paquete está diseñado para bufetes de abogados, con enfoque en el sur de Florida. Si tiene otro tipo de negocio o pregunta a título personal, puede agendar una llamada y preguntar si le conviene.')}</p>
+    <p class="muted small">${L('Discrete Logic Systems is a technology company, not a law firm, and does not give legal advice.', 'Discrete Logic Systems es una empresa de tecnología, no un bufete de abogados, y no ofrece asesoría legal.')}</p>
   </div>
 </section>
 
-<section class="band">
+<section class="band f-oxblood has-shelf">
   <div class="wrap">
     <h2>${L('Talk it through in 15 minutes', 'Háblelo en 15 minutos')}</h2>
     <p class="muted">${L('Pick a time that suits you. We will call you.', 'Elija el horario que le convenga. Le llamaremos.')}</p>
     <div class="actions"><a class="btn btn-primary" href="book.html">${L('Book a call', 'Agendar una llamada')}</a></div>
+    ${shelf('oxblood', lang)}
   </div>
 </section>`,
   },
@@ -231,13 +251,14 @@ export const pages = {
     title: ['Services', 'Servicios'],
     description: ['What the law firm intake automation package includes, who it is for, and what it costs.', 'Qué incluye el paquete de automatización de admisión para bufetes, para quién es y cuánto cuesta.'],
     body: (L, lang) => `
-<section class="hero">
+<section class="hero has-shelf f-sky">
   <div class="wrap">
     <h1>${L('Services', 'Servicios')}</h1>
     <p class="lead">${L('One package, in two parts: we build your missed-call system once, then keep it running every month.', 'Un paquete con dos partes: creamos una vez su sistema para llamadas perdidas y luego lo mantenemos en funcionamiento cada mes.')}</p>
+    ${shelf('sky', lang)}
   </div>
 </section>
-<section class="follow">
+<section class="f-white after-hero">
   <div class="wrap">
     <article class="service" id="build">
       <h2>${L('Missed-call intake system: the build', 'Sistema de admisión para llamadas perdidas: la creación')}</h2>
@@ -272,13 +293,14 @@ export const pages = {
     title: ['Pricing', 'Precios'],
     description: ['Law Firm Intake Automation Package: $800 one-time Architecture Fee plus $175 per month Monthly Retainer.', 'Paquete de automatización de admisión para bufetes: tarifa de arquitectura de US$800 una sola vez más una cuota mensual de US$175.'],
     body: (L, lang) => `
-<section class="hero">
+<section class="hero has-shelf f-green">
   <div class="wrap">
     <h1>${L('Pricing', 'Precios')}</h1>
     <p class="lead">${L('A one-time build fee, then a monthly retainer. That is the whole price.', 'Una tarifa única por la creación y luego una cuota mensual. Ese es el precio completo.')}</p>
+    ${shelf('green', lang)}
   </div>
 </section>
-<section class="follow">
+<section class="f-white after-hero">
   <div class="wrap">
     ${ledger(L, lang)}
     <h2 class="mt-3">${L('Included in the package', 'Incluido en el paquete')}</h2>
@@ -286,7 +308,7 @@ export const pages = {
     <div class="actions"><a class="btn btn-primary" href="book.html">${L('Book a call', 'Agendar una llamada')}</a><a class="text-link" href="faq.html#included">${L('What the price covers', 'Qué cubre el precio')}</a></div>
   </div>
 </section>
-<section id="estimate">
+<section id="estimate" class="f-blush">
   <div class="wrap">
     <div class="section-intro">
       <h2>${L('What missed calls may be costing you', 'Lo que podrían estar costándole las llamadas perdidas')}</h2>
@@ -297,9 +319,9 @@ export const pages = {
     </div>
   </div>
 </section>
-<section>
+<section class="f-white">
   <div class="wrap">
-    <h2>${L('Why firms miss these calls', 'Por qué los bufetes pierden estas llamadas')}</h2>
+    <h2>${L('How often firms miss these calls', 'Con qué frecuencia los bufetes pierden estas llamadas')}</h2>
     ${missedCallStats(L)}
   </div>
 </section>`,
@@ -311,13 +333,14 @@ export const pages = {
     body: (L, lang) => {
       const q = (id, qEn, qEs, aEn, aEs) => `<details id="${id}"><summary>${L(qEn, qEs)}</summary><div>${L(aEn, aEs)}</div></details>`;
       return `
-<section class="hero">
+<section class="hero has-shelf f-blush">
   <div class="wrap">
     <h1>${L('Frequently asked questions', 'Preguntas frecuentes')}</h1>
     <p class="lead">${L(`Can't find your answer? <a href="book.html">Book a call</a> or email <a href="mailto:${FACTS.email}">${FACTS.email}</a>.`, `¿No encuentra su respuesta? <a href="book.html">Agende una llamada</a> o escriba a <a href="mailto:${FACTS.email}">${FACTS.email}</a>.`)}</p>
+    ${shelf('blush', lang)}
   </div>
 </section>
-<section class="follow">
+<section class="f-white after-hero">
   <div class="wrap faq">
     ${q('choose', 'Which service do I need?', '¿Qué servicio necesito?',
       `<p>There is one package. It has two parts that go together: the one-time build (Architecture Fee, ${money(FACTS.architectureFee, 'en')}) and the monthly retainer that keeps it running (${money(FACTS.monthlyRetainer, 'en')} per month). The first call is where you find out whether it fits your firm.</p>`,

@@ -1,4 +1,4 @@
-import { FACTS, COMPANY_TYPES } from './content.mjs';
+import { FACTS, COMPANY_TYPES, shelf } from './content.mjs';
 
 // Strings used by assets/js/book.js, in both languages.
 export const BOOK_STRINGS = {
@@ -120,13 +120,14 @@ export const bookPage = {
   title: ['Book a call', 'Agendar una llamada'],
   description: [`Book a ${FACTS.callMinutes}-minute call with Federico at Discrete Logic Systems. Pick a time in your own time zone.`, `Agende una llamada de ${FACTS.callMinutes} minutos con Federico de Discrete Logic Systems. Elija un horario en su propia zona horaria.`],
   body: (L, lang) => `
-<section class="hero hero-tight">
+<section class="hero has-shelf f-navy">
   <div class="wrap">
     <h1 id="book-heading">${L('Book a call', 'Agendar una llamada')}</h1>
     <p class="lead">${L(`A ${FACTS.callMinutes}-minute phone call with Federico. Choose a time, leave three details, and he will call you.`, `Una llamada de ${FACTS.callMinutes} minutos con Federico. Elija un horario, deje tres datos y él le llamará.`)}</p>
+    ${shelf('navy', lang)}
   </div>
 </section>
-<section class="follow">
+<section class="f-white after-hero">
   <div class="wrap book-layout">
     <div>
       <noscript><div class="notice warn"><p>${L(`Booking needs JavaScript. Email <a href="mailto:${FACTS.email}">${FACTS.email}</a> with a time that suits you instead.`, `La reserva necesita JavaScript. Escriba a <a href="mailto:${FACTS.email}">${FACTS.email}</a> con un horario que le convenga.`)}</p></div></noscript>
@@ -143,7 +144,7 @@ export const bookPage = {
             <legend>${L('Choose a time', 'Elija un horario')}</legend>
             <div class="tz-line">
               <span id="tz-shown"></span>
-              <label for="tz" class="small" class="tz-label">${L('Change time zone', 'Cambiar zona horaria')}</label>
+              <label for="tz" class="tz-label">${L('Change time zone', 'Cambiar zona horaria')}</label>
               <select id="tz" name="tz" autocomplete="off"></select>
             </div>
             <fieldset>
@@ -206,7 +207,7 @@ export const bookPage = {
       </div>
     </div>
 
-    <aside class="side">
+    <aside class="side f-blush">
       <h2>${L('What to expect', 'Qué esperar')}</h2>
       <ol>
         <li>${L('You pick a time in your own time zone.', 'Usted elige un horario en su propia zona horaria.')}</li>

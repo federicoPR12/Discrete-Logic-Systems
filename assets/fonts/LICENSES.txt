@@ -1,0 +1,2 @@
+TeX Gyre Schola (schola-*.woff2): GUST Font License, https://www.gust.org.pl/projects/e-foundry/licenses. Subset to Latin characters.
+Libre Franklin (libre-franklin-*.woff2): SIL Open Font License 1.1, https://openfontlicense.org.

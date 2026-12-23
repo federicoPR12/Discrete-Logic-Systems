@@ -23,7 +23,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Discrete Logic Systems">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="../assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/schola-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/site.css">
 <link rel="icon" href="../favicon.ico" sizes="48x48">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -43,7 +43,7 @@
     </div>
     <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="site-nav">Menú</button>
     <nav class="nav" id="site-nav" aria-label="Principal">
-      <ul><li><a href="services.html">Servicios</a></li><li><a href="pricing.html">Precios</a></li><li><a href="faq.html">Preguntas frecuentes</a></li><li><a class="nav-book" href="book.html" aria-current="page">Agendar una llamada</a></li></ul>
+      <ul><li><a href="services.html">Servicios</a></li><li><a href="demo.html">Demostración</a></li><li><a href="pricing.html">Precios</a></li><li><a href="faq.html">Preguntas frecuentes</a></li><li><a class="nav-book" href="book.html" aria-current="page">Agendar una llamada</a></li></ul>
       <div class="lang lang-mobile" role="group" aria-label="Idioma">
       <a href="../book.html" lang="en" hreflang="en" data-lang-switch >English</a><span class="sep" aria-hidden="true">/</span><a href="book.html" lang="es" hreflang="es" data-lang-switch aria-current="true">Español</a>
     </div>
@@ -52,13 +52,14 @@
 </header>
 <main id="main">
 
-<section class="hero hero-tight">
+<section class="hero has-shelf f-navy">
   <div class="wrap">
     <h1 id="book-heading">Agendar una llamada</h1>
     <p class="lead">Una llamada de 15 minutos con Federico. Elija un horario, deje tres datos y él le llamará.</p>
+    <img class="shelf" src="../assets/img/shelf-navy.svg" alt="" width="260" height="140">
   </div>
 </section>
-<section class="follow">
+<section class="f-white after-hero">
   <div class="wrap book-layout">
     <div>
       <noscript><div class="notice warn"><p>La reserva necesita JavaScript. Escriba a <a href="mailto:federico@discretelogicsystems.com">federico@discretelogicsystems.com</a> con un horario que le convenga.</p></div></noscript>
@@ -75,7 +76,7 @@
             <legend>Elija un horario</legend>
             <div class="tz-line">
               <span id="tz-shown"></span>
-              <label for="tz" class="small" class="tz-label">Cambiar zona horaria</label>
+              <label for="tz" class="tz-label">Cambiar zona horaria</label>
               <select id="tz" name="tz" autocomplete="off"></select>
             </div>
             <fieldset>
@@ -138,7 +139,7 @@
       </div>
     </div>
 
-    <aside class="side">
+    <aside class="side f-blush">
       <h2>Qué esperar</h2>
       <ol>
         <li>Usted elige un horario en su propia zona horaria.</li>
@@ -151,8 +152,9 @@
   </div>
 </section>
 </main>
-<footer class="site-footer">
+<footer class="site-footer f-navy">
   <div class="wrap">
+    <img class="foot-logo" src="../assets/img/logo-light.svg" width="237" height="28" alt="">
     <ul class="footer-links">
       <li><a href="privacy.html">Aviso de privacidad</a></li>
       <li><a href="terms.html">Condiciones de uso</a></li>

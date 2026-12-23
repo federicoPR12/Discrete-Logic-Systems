@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { pages, FACTS } from './content.mjs';
 import { bookPage, BOOK_STRINGS } from './book.mjs';
 import { privacy, terms, accessibility } from './legal.mjs';
+import { demoPage, DEMO_STRINGS } from './demo.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = process.env.OUT ? path.resolve(process.env.OUT) : ROOT;
@@ -18,10 +19,11 @@ const SITE = 'https://discretelogicsystems.com';
 
 const ALL = {
   index: pages.index, services: pages.services, pricing: pages.pricing, faq: pages.faq,
-  book: bookPage, privacy, terms, accessibility,
+  demo: demoPage, book: bookPage, privacy, terms, accessibility,
 };
 const NAV = [
   ['services', 'Services', 'Servicios'],
+  ['demo', 'Demo', 'Demostración'],
   ['pricing', 'Pricing', 'Precios'],
   ['faq', 'FAQs', 'Preguntas frecuentes'],
 ];
@@ -76,6 +78,10 @@ function layout(key, lang, page) {
 <script src="${up}assets/vendor/libphonenumber-min.js" defer></script>
 <script src="${up}assets/js/book.js" defer></script>` : '';
 
+  const demoScripts = key === 'demo' ? `
+<script type="application/json" id="demo-strings" data-art="${up}assets/img/office.svg">${JSON.stringify(DEMO_STRINGS[lang]).replace(/(\w)'(\w)/g, '$1\u2019$2').replace(/</g, '\\u003c')}</script>
+<script type="module" src="${up}assets/js/demo.js"></script>` : '';
+
   return `<!DOCTYPE html>
 <html lang="${lang}" class="no-js"${PREVIEW ? ' data-preview' : ''}>
 <head>
@@ -101,8 +107,8 @@ ${PREVIEW && key === 'index' && lang === 'en' ? '<meta name="claude:search" cont
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Discrete Logic Systems">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="${up}assets/fonts/cormorant-garamond-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${up}assets/css/site.css">
+<link rel="preload" href="${up}assets/fonts/schola-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${up}assets/css/site.css">${key === 'demo' ? `\n<link rel="stylesheet" href="${up}assets/css/demo.css">` : ''}
 <link rel="icon" href="${up}favicon.ico" sizes="48x48">
 <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
@@ -127,8 +133,9 @@ ${jsonld}
 <main id="main">
 ${page.body(L, lang)}
 </main>
-<footer class="site-footer">
+<footer class="site-footer f-navy">
   <div class="wrap">
+    <img class="foot-logo" src="${up}assets/img/logo-light.svg" width="237" height="28" alt="">
     <ul class="footer-links">
       <li><a href="privacy.html">${L('Privacy notice', 'Aviso de privacidad')}</a></li>
       <li><a href="terms.html">${L('Terms of use', 'Condiciones de uso')}</a></li>
@@ -147,7 +154,7 @@ ${page.body(L, lang)}
     <button type="button" class="btn-accept" id="cookie-accept">${L('Accept', 'Aceptar')}</button>
   </div>
 </div>
-<script src="${up}assets/js/site.js"></script>${bookScripts}
+<script src="${up}assets/js/site.js"></script>${bookScripts}${demoScripts}
 </body>
 </html>
 `;
