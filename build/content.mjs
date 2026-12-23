@@ -352,8 +352,8 @@ export const pages = {
       '<p>No. There is no long-term commitment. Every engagement is covered by a written service agreement, which sets out the price, the scope and how either side can end it.</p>',
       '<p>No. No hay compromiso a largo plazo. Cada contratación se rige por un contrato de servicio por escrito, que establece el precio, el alcance y cómo cualquiera de las partes puede terminarlo.</p>')}
     ${q('timeline', 'How long does setup take?', '¿Cuánto tarda la instalación?',
-      '<p>Setup takes days, not weeks. The exact schedule depends on your phone system and is confirmed in your service agreement.</p>',
-      '<p>La instalación tarda días, no semanas. El calendario exacto depende de su sistema telefónico y se confirma en su contrato de servicio.</p>')}
+      '<p>Plan on two to four weeks. Most of that time is waiting for phone carriers to approve business texting from your office number, and we do not control how long they take. The schedule also depends on your phone system. Your service agreement gives the expected dates.</p>',
+      '<p>Calcule entre dos y cuatro semanas. La mayor parte de ese tiempo es la espera hasta que los operadores telefónicos aprueben el envío de mensajes comerciales desde el número de su oficina, y no controlamos cuánto tardan. El calendario también depende de su sistema telefónico. Su contrato de servicio indica las fechas previstas.</p>')}
     ${q('support', 'What support do I get after launch?', '¿Qué soporte recibo después del lanzamiento?',
       '<p>The Monthly Retainer covers server uptime, ongoing server management and API maintenance, and optimization as your call volume grows. Any specific response times are set in your service agreement.</p>',
       '<p>La cuota mensual cubre la disponibilidad del servidor, la administración continua del servidor y el mantenimiento de las API, y la optimización a medida que crece su volumen de llamadas. Los tiempos de respuesta específicos se establecen en su contrato de servicio.</p>')}
